@@ -66,3 +66,5 @@ qucs-s-spar-viewer/html/
 qucs-s-spar-viewer/latex/
 
 *.bak
+
+builddir/
