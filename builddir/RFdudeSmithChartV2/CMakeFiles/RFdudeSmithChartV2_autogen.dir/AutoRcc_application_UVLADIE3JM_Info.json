@@ -1,0 +1,25 @@
+{
+	"BUILD_DIR" : "/home/angel/Programs/qucs_s/builddir/RFdudeSmithChartV2/RFdudeSmithChartV2_autogen",
+	"CMAKE_BINARY_DIR" : "/home/angel/Programs/qucs_s/builddir",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/angel/Programs/qucs_s/builddir/RFdudeSmithChartV2",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/angel/Programs/qucs_s/RFdudeSmithChartV2",
+	"CMAKE_SOURCE_DIR" : "/home/angel/Programs/qucs_s",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Unix Makefiles",
+	"INCLUDE_DIR" : "/home/angel/Programs/qucs_s/builddir/RFdudeSmithChartV2/RFdudeSmithChartV2_autogen/include",
+	"INPUTS" : 
+	[
+		"/home/angel/Programs/qucs_s/RFdudeSmithChartV2/packaging/linux/rfdude-smith-chart-v2.png"
+	],
+	"LOCK_FILE" : "/home/angel/Programs/qucs_s/builddir/RFdudeSmithChartV2/CMakeFiles/RFdudeSmithChartV2_autogen.dir/AutoRcc_application_UVLADIE3JM_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "-name", "application" ],
+	"OUTPUT_CHECKSUM" : "UVLADIE3JM",
+	"OUTPUT_NAME" : "qrc_application.cpp",
+	"RCC_EXECUTABLE" : "/usr/lib/qt6/rcc",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "/home/angel/Programs/qucs_s/builddir/RFdudeSmithChartV2/CMakeFiles/RFdudeSmithChartV2_autogen.dir/AutoRcc_application_UVLADIE3JM_Used.txt",
+	"SOURCE" : "/home/angel/Programs/qucs_s/RFdudeSmithChartV2/src/application.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

@@ -52,10 +52,16 @@ void TabDiagram::paint(QPainter* painter) {
 
 void TabDiagram::paintDiagram(QPainter *painter) {
   painter->save();
+
+  const bool themed = !whiteBackground && misc::isSchematicDark(painter);
+
   painter->translate(cx, cy);
 
   for (qucs::Line *pl : std::as_const(Lines)) {
-    painter->setPen(pl->style);
+    QPen pen = pl->style;
+    if (themed)
+      pen.setColor(misc::themeColor(pen.color()));
+    painter->setPen(pen);
     painter->drawLine(pl->x1, -pl->y1, pl->x2, -pl->y2);
   }
 
@@ -67,7 +73,7 @@ void TabDiagram::paintDiagram(QPainter *painter) {
     painter->fillRect(-14, by+1, 12, zAxis.numGraphs-1, QColor(192, 192, 192));
 
     // draw frame for scroll bar
-    painter->setPen(QPen(Qt::black,0));
+    painter->setPen(QPen(themed ? misc::themeColor(Qt::black) : Qt::black,0));
     painter->drawLine(-17, -y2, -17, 0);
     painter->drawLine(-17, -y2, 0, -y2);
     painter->drawLine(-17, 0, 0, 0);
@@ -108,7 +114,7 @@ void TabDiagram::paintDiagram(QPainter *painter) {
   }
 
 
-  painter->setPen(Qt::black);
+  painter->setPen(themed ? misc::themeColor(Qt::black) : Qt::black);
   for (Text *pt : std::as_const(Texts)) {
     painter->drawText(pt->x, -pt->y, 1, 1, Qt::TextDontClip, pt->s);
   }

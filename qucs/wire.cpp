@@ -19,6 +19,7 @@
 #include "one_point.h"
 #include "schematic.h"
 #include "node.h"
+#include "misc.h"
 
 #include <QPainter>
 
@@ -88,14 +89,16 @@ bool Wire::getSelected(int x_, int y_)
 
 void Wire::paint(QPainter *painter) const {
   painter->save();
+  const QColor color = misc::themeColor(painter, m_color);
   if (isSelected) {
-    painter->setPen(QPen(m_color, 6));
+    painter->setPen(QPen(color, 6));
     painter->drawLine(x1, y1, x2, y2);
-    painter->setPen(QPen(Qt::lightGray, m_lineWidth));
+    painter->setPen(QPen(misc::isSchematicDark(painter) ? QColor(40, 40, 40) : Qt::lightGray,
+                         m_lineWidth));
     painter->drawLine(x1, y1, x2, y2);
   }
   else {
-    painter->setPen(QPen(m_color, m_lineWidth));
+    painter->setPen(QPen(color, m_lineWidth));
     painter->drawLine(x1, y1, x2, y2);
   }
   painter->restore();

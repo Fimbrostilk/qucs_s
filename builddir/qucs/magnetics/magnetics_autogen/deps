@@ -1,0 +1,8 @@
+magnetics_autogen/timestamp: \
+	/home/angel/Programs/qucs_s/qucs/magnetics/CMakeLists.txt \
+	/home/angel/Programs/qucs_s/qucs/magnetics/ja_core.cpp \
+	/home/angel/Programs/qucs_s/qucs/magnetics/ja_core.h \
+	/home/angel/Programs/qucs_s/qucs/magnetics/magcoredialog.cpp \
+	/home/angel/Programs/qucs_s/qucs/magnetics/winding.cpp \
+	/home/angel/Programs/qucs_s/qucs/magnetics/winding.h \
+	/usr/bin/cmake

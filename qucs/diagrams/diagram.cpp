@@ -113,6 +113,8 @@ void Diagram::paint(QPainter *p) {
 void Diagram::paintDiagram(QPainter *painter) {
     painter->save();
 
+    const bool themed = !whiteBackground && misc::isSchematicDark(painter);
+
     painter->translate(cx, cy);
 
     if (whiteBackground) {
@@ -134,12 +136,18 @@ void Diagram::paintDiagram(QPainter *painter) {
     painter->save();
 
     for (qucs::Line* line : std::as_const(Lines)) {
-        painter->setPen(line->penHint());
+        QPen pen = line->penHint();
+        if (themed)
+            pen.setColor(misc::themeColor(pen.color()));
+        painter->setPen(pen);
         painter->drawLine(QLineF{line->x1, - line->y1, line->x2, - line->y2});
     }
 
     for (qucs::Arc* arc : std::as_const(Arcs)) {
-        painter->setPen(arc->penHint());
+        QPen pen = arc->penHint();
+        if (themed)
+            pen.setColor(misc::themeColor(pen.color()));
+        painter->setPen(pen);
         painter->drawArc(QRectF{arc->x, - arc->y, arc->w, arc->h}, arc->angle, arc->arclen);
     }
 
@@ -152,7 +160,7 @@ void Diagram::paintDiagram(QPainter *painter) {
     for (Text *pt: std::as_const(Texts)) {
         painter->save();
 
-        painter->setPen(pt->Color);
+        painter->setPen(themed ? misc::themeColor(pt->Color) : pt->Color);
         painter->translate(pt->x, -pt->y);
         painter->rotate(pt->angle());
         painter->drawText(0, 0, pt->s);

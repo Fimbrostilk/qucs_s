@@ -109,6 +109,7 @@ struct tQucsSettings {
   bool TextAntiAliasing;
 
   bool hasDarkTheme;
+  bool darkSchematic;    // render schematics with a dark canvas and light elements
   bool fullTraceName;
   bool alwaysPrefixDataset;
   bool ShowNetNames; // show netlist node names over the schematic

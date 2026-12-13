@@ -18,6 +18,7 @@
 #include "one_point.h"
 #include "portsymbol.h"
 #include "schematic.h"
+#include "misc.h"
 
 #include <QInputDialog>
 #include <QMargins>
@@ -118,7 +119,7 @@ void PortSymbol::paint(QPainter *painter)
     painter->drawEllipse(circle_br);
 
     // Port name
-    painter->setPen(Qt::black);
+    painter->setPen(misc::themeColor(painter, Qt::black));
     if (angle == 90 || angle == 270) painter->rotate(-90.0);
     painter->drawText(m_textOrigin.x(), m_textOrigin.y(), 1, 1, Qt::TextDontClip, nameStr.isEmpty() ? numberStr : nameStr);
     painter->restore();

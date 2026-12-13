@@ -1,0 +1,2 @@
+/usr/bin/ar qc libqt3_compat.a CMakeFiles/qt3_compat.dir/qt3_compat_autogen/mocs_compilation.cpp.o CMakeFiles/qt3_compat.dir/q3frame.cpp.o CMakeFiles/qt3_compat.dir/q3scrollview.cpp.o CMakeFiles/qt3_compat.dir/moc_q3scrollview.cpp.o CMakeFiles/qt3_compat.dir/moc_q3frame.cpp.o
+/usr/bin/ranlib libqt3_compat.a

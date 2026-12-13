@@ -36,8 +36,14 @@ void qucs::Ellipse::paint(QPainter *painter) {
   painter->save();
   const auto bounds = boundingRect();
 
-  painter->setPen(pen);
-  if (filled) painter->setBrush(brush);
+  QPen themedPen = pen;
+  themedPen.setColor(misc::themeColor(painter, pen.color()));
+  painter->setPen(themedPen);
+  if (filled) {
+    QBrush themedBrush = brush;
+    themedBrush.setColor(misc::themeBrushColor(painter, brush.color()));
+    painter->setBrush(themedBrush);
+  }
 
   painter->drawEllipse(bounds);
 

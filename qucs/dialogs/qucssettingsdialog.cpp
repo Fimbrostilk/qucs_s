@@ -215,28 +215,34 @@ QucsSettingsDialog::QucsSettingsDialog(QucsApp *parent)
     connect(GridColorButton, SIGNAL(clicked()), SLOT(slotGridColorDialog()));
     appAppearanceGrid->addWidget(GridColorButton, 5, 1);
 
-    appAppearanceGrid->addWidget(new QLabel(tr("Draw diagrams with anti-aliasing feature:")), 6, 0);
+    appAppearanceGrid->addWidget(new QLabel(tr("Dark schematic mode:")), 6, 0);
+    checkDarkSchematic = new QCheckBox(appSettingsTab);
+    checkDarkSchematic->setToolTip(tr("Draw schematics on a dark canvas with light-colored elements."));
+    appAppearanceGrid->addWidget(checkDarkSchematic, 6, 1);
+    checkDarkSchematic->setChecked(QucsSettings.darkSchematic);
+
+    appAppearanceGrid->addWidget(new QLabel(tr("Draw diagrams with anti-aliasing feature:")), 7, 0);
     checkAntiAliasing = new QCheckBox(appSettingsTab);
     checkAntiAliasing->setToolTip(tr("Use anti-aliasing for graphs for a smoother appearance."));
-    appAppearanceGrid->addWidget(checkAntiAliasing, 6, 1);
+    appAppearanceGrid->addWidget(checkAntiAliasing, 7, 1);
     checkAntiAliasing->setChecked(QucsSettings.GraphAntiAliasing);
 
-    appAppearanceGrid->addWidget(new QLabel(tr("Draw text with anti-aliasing feature:")), 7, 0);
+    appAppearanceGrid->addWidget(new QLabel(tr("Draw text with anti-aliasing feature:")), 8, 0);
     checkTextAntiAliasing = new QCheckBox(appSettingsTab);
     checkTextAntiAliasing->setToolTip(tr("Use anti-aliasing for text for a smoother appearance."));
-    appAppearanceGrid->addWidget(checkTextAntiAliasing, 7, 1);
+    appAppearanceGrid->addWidget(checkTextAntiAliasing, 8, 1);
     checkTextAntiAliasing->setChecked(QucsSettings.TextAntiAliasing);
 
-    appAppearanceGrid->addWidget(new QLabel(tr("Default graph line thickness:"), appSettingsTab), 8, 0);
+    appAppearanceGrid->addWidget(new QLabel(tr("Default graph line thickness:"), appSettingsTab), 9, 0);
     graphLineWidthEdit = new QLineEdit(appSettingsTab);
     graphLineWidthEdit->setValidator(val50);
-    appAppearanceGrid->addWidget(graphLineWidthEdit, 8, 1);
+    appAppearanceGrid->addWidget(graphLineWidthEdit, 9, 1);
 
-    appAppearanceGrid->addWidget(new QLabel(tr("App Style:"), appSettingsTab), 9, 0);
+    appAppearanceGrid->addWidget(new QLabel(tr("App Style:"), appSettingsTab), 10, 0);
     QStringList styles = QStyleFactory::keys(); // Get available styles
     StyleCombo = new QComboBox(appSettingsTab);
     StyleCombo->addItems(styles);
-    appAppearanceGrid->addWidget(StyleCombo,9,1);
+    appAppearanceGrid->addWidget(StyleCombo,10,1);
 
 
     // Retrieve the current style and set it as selected
@@ -665,26 +671,45 @@ void QucsSettingsDialog::slotApply()
       // later below the file tree will be refreshed
     }
 
+    bool bgColorChanged = false;
     if(QucsSettings.BGColor != BGColorButton->palette().color(BGColorButton->backgroundRole()))
     {
         QucsSettings.BGColor = BGColorButton->palette().color(BGColorButton->backgroundRole());
+        bgColorChanged = true;
+        changed = true;
+    }
 
+    bool darkSchematicChanged = false;
+    if(checkDarkSchematic->isChecked() != QucsSettings.darkSchematic)
+    {
+        QucsSettings.darkSchematic = checkDarkSchematic->isChecked();
+        App->updateDarkSchematicUi();
+        darkSchematicChanged = true;
+        changed = true;
+    }
+
+    if(bgColorChanged || darkSchematicChanged)
+    {
         int No=0;
         QWidget *w;
 
         while((w=App->DocumentTab->widget(No++)) != 0) {
           QWidget *vp;
+          QColor color;
           if(QucsApp::isTextDocument(w)) {
             vp = ((TextDoc*)w)->viewport();
+            color = QucsSettings.BGColor;
           } else {
             vp = ((Schematic*)w)->viewport();
+            color = misc::schematicBackgroundColor();
           }
           QPalette p = vp->palette();
-          p.setColor(vp->backgroundRole(), QucsSettings.BGColor);
+          p.setColor(vp->backgroundRole(), color);
           vp->setPalette(p);
 
+          if(!QucsApp::isTextDocument(w))
+            vp->update();
         }
-        changed = true;
     }
 
     QString selectedStyle = StyleCombo->currentText();
@@ -949,6 +974,8 @@ void QucsSettingsDialog::slotDefaultValues()
     p = BGColorButton->palette();
     p.setColor(BGColorButton->backgroundRole(), QColor(255,250,225));
     BGColorButton->setPalette(p);
+
+    checkDarkSchematic->setChecked(false);
 
     p = ColorComment->palette();
     p.setColor(ColorComment->foregroundRole(), Qt::gray);

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libtranscalc.a CMakeFiles/transcalc.dir/c_microstrip.cpp.o CMakeFiles/transcalc.dir/coax.cpp.o CMakeFiles/transcalc.dir/coplanar.cpp.o CMakeFiles/transcalc.dir/microstrip.cpp.o CMakeFiles/transcalc.dir/rectwaveguide.cpp.o CMakeFiles/transcalc.dir/transline.cpp.o CMakeFiles/transcalc.dir/stripline.cpp.o
+/usr/bin/ranlib libtranscalc.a

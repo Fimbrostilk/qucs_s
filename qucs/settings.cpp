@@ -96,6 +96,7 @@ void settingsManager::initDefaults()
     m_Defaults["GraphAntiAliasing"] = false;        // Use anti-aliasing for graphs for a smoother appearance
     m_Defaults["TextAntiAliasing"] = true;          // Use anti-aliasing for text for a smoother appearance
     m_Defaults["ShowNetNames"] = false;             // Show netlist node names over the schematic
+    m_Defaults["DarkSchematic"] = false;            // Dark canvas with light-colored schematic elements
 
     // Not used - Keeping for now
     m_Defaults["AllowLayingWiresAnew"] = false;

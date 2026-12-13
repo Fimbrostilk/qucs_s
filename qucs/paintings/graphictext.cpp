@@ -41,7 +41,7 @@ void GraphicText::paint(QPainter* painter) {
     // Apply current transformation
     // Use combined transform to handle zooming
     painter->setTransform(getTransform(), /*combine=*/true);
-    painter->setPen(color);
+    painter->setPen(misc::themeColor(painter, color));
     // Calculate (local) textBox boundary
     QRectF textBox = getTextBounds(painter);
 

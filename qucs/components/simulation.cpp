@@ -1,5 +1,6 @@
 #include "simulation.h"
 #include "settings.h"
+#include "misc.h"
 #include <vector>
 #include <QPainter>
 
@@ -116,7 +117,9 @@ void SimulationComponent::drawSymbol(QPainter *p)
     const auto label_font = labelFont();
 
     p->save();
-    p->setPen(pen());
+    QPen symbol_pen = pen();
+    symbol_pen.setColor(misc::themeColor(p, symbol_pen.color()));
+    p->setPen(symbol_pen);
     p->setFont(label_font);
     QRect label_bounds;
     p->drawText(0, 0, 1, 1, Qt::TextDontClip, label_text, &label_bounds);

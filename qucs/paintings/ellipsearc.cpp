@@ -34,7 +34,9 @@ EllipseArc::EllipseArc()
 void EllipseArc::paint(QPainter *painter) {
   painter->save();
   const auto bounds = boundingRect();
-  painter->setPen(pen);
+  QPen themedPen = pen;
+  themedPen.setColor(misc::themeColor(painter, pen.color()));
+  painter->setPen(themedPen);
 
   painter->drawArc(bounds, arcStartAngle, arcLengthAngle);
 

@@ -90,6 +90,7 @@ bool loadSettings()
     QucsSettings.maxUndo = _settings::Get().item<int>("maxUndo");
     QucsSettings.NodeWiring = _settings::Get().item<int>("NodeWiring");
     QucsSettings.BGColor = _settings::Get().item<QString>("BGColor");
+    QucsSettings.darkSchematic = _settings::Get().item<bool>("DarkSchematic");
     QucsSettings.Editor = _settings::Get().item<QString>("Editor");
     QucsSettings.FileTypes = _settings::Get().item<QStringList>("FileTypes");
     QucsSettings.Language = _settings::Get().item<QString>("Language");
@@ -198,6 +199,7 @@ bool saveApplSettings()
     qs.setItem<unsigned int>("maxUndo", QucsSettings.maxUndo);
     qs.setItem<unsigned int>("NodeWiring", QucsSettings.NodeWiring);
     qs.setItem<QString>("BGColor", QucsSettings.BGColor.name());
+    qs.setItem<bool>("DarkSchematic", QucsSettings.darkSchematic);
     qs.setItem<QString>("Editor", QucsSettings.Editor);
     qs.setItem<QStringList>("FileTypes", QucsSettings.FileTypes);
     qs.setItem<QString>("Language", QucsSettings.Language);

@@ -174,6 +174,9 @@ public:
     /// @brief Enables flexible wire routing
     QCheckBox *allowFlexibleWires;
 
+    /// @brief Enables the dark color scheme for the schematic canvas.
+    QCheckBox *checkDarkSchematic;
+
     /// @brief Enables anti-aliasing for diagram graphs.
     QCheckBox *checkAntiAliasing;
 

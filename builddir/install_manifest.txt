@@ -1,0 +1,816 @@
+/usr/local/share/qucs-s/examples/external_interface/cpp-interface/main.cpp
+/usr/local/share/qucs-s/examples/external_interface/cpp-interface/qucs_cpp_interface_example.cbp
+/usr/local/share/qucs-s/examples/external_interface/cpp-interface/boostconverter.net
+/usr/local/share/qucs-s/examples/external_interface/example_ecvs.net
+/usr/local/share/qucs-s/examples/external_interface/example_probe_and_subcircuit_access.net
+/usr/local/share/qucs-s/examples/external_interface/probe_and_subcircuit/example_subcircuit.sch
+/usr/local/share/qucs-s/examples/external_interface/probe_and_subcircuit/example_sub_subcircuit.sch
+/usr/local/share/qucs-s/examples/external_interface/probe_and_subcircuit/example_probe_and_subcircuit.sch
+/usr/local/share/qucs-s/examples/external_interface/m-interface/example_probe_and_subcircuit_access_async.m
+/usr/local/share/qucs-s/examples/external_interface/m-interface/asynchronous_boost_converter_example.m
+/usr/local/share/qucs-s/examples/external_interface/m-interface/synchronous_boost_converter_example.m
+/usr/local/share/qucs-s/examples/external_interface/m-interface/boostconverter.net
+/usr/local/share/qucs-s/examples/external_interface/m-interface/example_ecvs.m
+/usr/local/share/qucs-s/examples/xyce/sensitivityDC.sch
+/usr/local/share/qucs-s/examples/xyce/XyceDigital/testNAND2.sch
+/usr/local/share/qucs-s/examples/xyce/XyceDigital/testPATGENX1.sch
+/usr/local/share/qucs-s/examples/xyce/XyceDigital/testCombLogic1.sch
+/usr/local/share/qucs-s/examples/xyce/XyceDigital/testPATGENX4.sch
+/usr/local/share/qucs-s/examples/xyce/XyceDigital/testCombLogic2.sch
+/usr/local/share/qucs-s/examples/xyce/s_param_wideband_amp.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/04-CommonEmitter_subcircuited/CommonEmitter_subcircuited.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/04-CommonEmitter_subcircuited/CommonEmitter_Driver.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/04-CommonEmitter_subcircuited/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/03-CommonEmitter_flat/CommonEmitter_flat.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/03-CommonEmitter_flat/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/01-SuperSimpleDC/export.png
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/01-SuperSimpleDC/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/01-SuperSimpleDC/SuperSimpleDC.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/10-ActiveBesselFilter/Bessel7.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/10-ActiveBesselFilter/Bessel5.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/10-ActiveBesselFilter/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/10-ActiveBesselFilter/Bessel10.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/10-ActiveBesselFilter/Bessel9.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/RCBlock.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/MRF501.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/tline-sparam.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/sparam.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/mrf501-sparam.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/tline-sparam-ac.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/sparams-ts1-3port.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/11-SParameters/mrf501-sparam-ac.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/08-OctaveScripting/testTwoStageBJT.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/08-OctaveScripting/plotFD2V.m
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/08-OctaveScripting/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/08-OctaveScripting/testTwoStageBJT.m
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/08-OctaveScripting/plotCartesian2D2V.m
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/README.txt
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/05-NonlinearResistor/NLR_subc.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/05-NonlinearResistor/NLR_test.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/05-NonlinearResistor/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/07-DiodePDE/diodepde.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/07-DiodePDE/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/09-Lorenz/user_lib/AD633_JT.lib
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/09-Lorenz/user_lib/LT1057.lib
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/09-Lorenz/lorenz.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/09-Lorenz/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/02-DiodeClipper/DiodeClipper_DC.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/02-DiodeClipper/DiodeClipper_transient.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/02-DiodeClipper/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/06-QuartzCrystal/quarz.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/06-QuartzCrystal/quarz_test.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce_Examples/06-QuartzCrystal/README.md
+/usr/local/share/qucs-s/examples/xyce/Xyce2ToneTest.sch
+/usr/local/share/qucs-s/examples/xyce/BJT_DC_xyce.sch
+/usr/local/share/qucs-s/examples/xyce/hb-test.sch
+/usr/local/share/qucs-s/examples/xyce/Xyce2ToneTest_mod.sch
+/usr/local/share/qucs-s/examples/xyce/s_param_lc_filter.sch
+/usr/local/share/qucs-s/examples/xyce/sensitivityTRAN.sch
+/usr/local/share/qucs-s/examples/ngspice/Power Electronics/LM317_test.sch
+/usr/local/share/qucs-s/examples/ngspice/Power Electronics/Full_wave.sch
+/usr/local/share/qucs-s/examples/ngspice/Power Electronics/IRFZ44_switch.sch
+/usr/local/share/qucs-s/examples/ngspice/Power Electronics/Full_Wave_Bridge_Rectifier_PS.sch
+/usr/local/share/qucs-s/examples/ngspice/Power Electronics/preregulator.sch
+/usr/local/share/qucs-s/examples/ngspice/XSPICE_CM/testRFind.sch
+/usr/local/share/qucs-s/examples/ngspice/XSPICE_CM/DiodeCap_prj/diodecap.mod
+/usr/local/share/qucs-s/examples/ngspice/XSPICE_CM/DiodeCap_prj/diodecap.ifs
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Distortion simulations/Amp_Two_Tone.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Distortion simulations/Distortion.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/s_param_wideband_amp.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Tube Amplifiers/Tube_amp6V6.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Tube Amplifiers/JCM-800.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/selective_amp.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Signetics_NE520.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/JFET_Cascode.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/s_param_wideband_amp_noise.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Q2N2222A/BJT.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Q2N2222A/BJT-noise.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Q2N2222A/BJT-four.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Amplifiers/Q2N2222A/BJT-swp.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/RFLumpComp/Test_chip_res_basic.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/RFLumpComp/Test_RATF_EquivCircD.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/RFLumpComp/RFLumpedComponents.lib
+/usr/local/share/qucs-s/examples/ngspice/RF/Mixers/gilbert.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Mixers/active_mixer.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Mixers/Mixer_FFT.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Mixers/single_balanced_CMOS_TRAN.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Mixers/single_balanced_CMOS_FFT.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Mixers/DBM_Mixer.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Frequency Multipliers/X5_500.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Frequency Multipliers/X2_100_Bipolar.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/SmithChartTest.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/Comb_Gen.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/Group Delay Simulations/groupdelay_ac.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/Group Delay Simulations/groupdelay_sp.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/giacoletto.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/RCL_resonance.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/LCR-1.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/stab.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Miscellaneous/Relay.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/XTAL_colpitts.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/rf_osci.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/NE555_disc_Oscillator.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/classic_osci_2.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/lc_osc.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/colpitts_base.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/colpitts.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/BJT_Phase_Shift_Osc.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Oscillators/sym_osci.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Power Detector/VoltageDoubler.sch
+/usr/local/share/qucs-s/examples/ngspice/RF/Power Detector/multiplier.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/BJT_dc.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/BSIM4/BSIM4_Ring_Osc.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/BSIM4/BSIM4_x1_TRAN.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/BSIM4/pmos4p0.mod
+/usr/local/share/qucs-s/examples/ngspice/Devices/BSIM4/nmos4p0.mod
+/usr/local/share/qucs-s/examples/ngspice/Devices/BSIM4/BSIM4_inv.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/charac.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/Tunnel_Diode_EDD.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/FET noise/fet.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/FET noise/fet_noise.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/BJT_T_swp.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/single_phase_transformer.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/gyrator.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/EDD-Q-test.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/XTAL/quarz.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/XTAL/quarz_test.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/XTAL/XTAL.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/fhr01fh.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/BJT_TEMPER_swp.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/diode.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/CV_curve.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/testDCIdsVgs.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/Statz_dc_mod.cir
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/testACMESFETCL1.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/NE3509.cir
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/Statz_sub.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/testDCMESFETCL1.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/NE3509_sub_Id_Vg.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/NE3509_sub.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/MESFETs/Statz_sub_Id_Vg.sch
+/usr/local/share/qucs-s/examples/ngspice/Devices/diode_dblswp_qucs.sch
+/usr/local/share/qucs-s/examples/ngspice/B-Sources/B-sources_updated.sch
+/usr/local/share/qucs-s/examples/ngspice/B-Sources/B-sources.sch
+/usr/local/share/qucs-s/examples/ngspice/B-Sources/B-source_Tunnel_Diode.sch
+/usr/local/share/qucs-s/examples/ngspice/Miscellaneous/schematic_symbols.sch
+/usr/local/share/qucs-s/examples/ngspice/Miscellaneous/example_subcircuit.sch
+/usr/local/share/qucs-s/examples/ngspice/Miscellaneous/example_sub_subcircuit.sch
+/usr/local/share/qucs-s/examples/ngspice/Miscellaneous/time_resistor.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/RC_filter_FFT.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/gain_phase_AC.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/555timer_osc.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/DAC_out.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/singleOPV.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/chargepump.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/2N3904_follower.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Audio Amplifiers/audio_amp.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Audio Amplifiers/audio_amp_thd.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/opamp_gyrator.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/schmitt.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Waveform Generation/sawtooth-3.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Waveform Generation/Sawtooth-discreet.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Waveform Generation/sawtooth-2.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Waveform Generation/Current_Source_Generator.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Waveform Generation/Triangle_Wave_Generator.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Active Filters/notch.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Active Filters/active_bp.sch
+/usr/local/share/qucs-s/examples/ngspice/General Electronics/Test_tran_coup.sch
+/usr/local/share/qucs-s/examples/ngspice/MagneticCores/core_test.sch
+/usr/local/share/qucs-s/examples/ngspice/MagneticCores/core_test_BH.sch
+/usr/local/share/qucs-s/examples/ngspice/Digital/flip_flops_truth_tables.sch
+/usr/local/share/qucs-s/examples/ngspice/NGspice features/sensitivityACandDC.sch
+/usr/local/share/qucs-s/examples/ngspice/NGspice features/nutmeg_script.sch
+/usr/local/share/qucs-s/examples/ngspice/NGspice features/par_sweep_test.sch
+/usr/local/share/qucs-s/examples/ngspice/OpenVAF/Tunnel_Ngspice_prj/tunnel.dat
+/usr/local/share/qucs-s/examples/ngspice/OpenVAF/Tunnel_Ngspice_prj/tunnel_symbol.json
+/usr/local/share/qucs-s/examples/ngspice/OpenVAF/Tunnel_Ngspice_prj/tunnel_sym.json
+/usr/local/share/qucs-s/examples/ngspice/OpenVAF/Tunnel_Ngspice_prj/tunn.sch
+/usr/local/share/qucs-s/examples/ngspice/OpenVAF/Tunnel_Ngspice_prj/tunnel.va
+/usr/local/share/qucs-s/examples/ngspice/OpenVAF/Tunnel_Ngspice_prj/tunnel_props.json
+/usr/local/share/qucs-s/examples/ngspice/OpenVAF/Tunnel_Ngspice_prj/tunnel_ng.png
+/usr/local/share/qucs-s/examples/ngspice/OpenVAF/Tunnel_Ngspice_prj/tunnel.sym
+/usr/local/share/qucs-s/examples/README
+/usr/local/share/qucs-s/examples/symbols/schematic_symbols.sch
+/usr/local/share/qucs-s/examples/symbols/symbols_optos.sch
+/usr/local/share/qucs-s/examples/symbols/symbols_transformers.sch
+/usr/local/share/qucs-s/examples/symbols/symbols_blank.sch
+/usr/local/share/qucs-s/examples/qucsator/Power Electronics/buckconverter.sch
+/usr/local/share/qucs-s/examples/qucsator/Power Electronics/fullwaverectifier_2.sch
+/usr/local/share/qucs-s/examples/qucsator/Power Electronics/boostconverter.sch
+/usr/local/share/qucs-s/examples/qucsator/Power Electronics/buckboost.sch
+/usr/local/share/qucs-s/examples/qucsator/Power Electronics/preregulator.sch
+/usr/local/share/qucs-s/examples/qucsator/Power Electronics/supply.sch
+/usr/local/share/qucs-s/examples/qucsator/Power Electronics/fullwaverectifier_1.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Amplifiers/bbv.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Amplifiers/Distortion Simulation/Amp_Two_Tone.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Amplifiers/selective_amp.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Amplifiers/Amp_Baseband_Low-noise.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Amplifiers/stab.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Couplers/mscoupler.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Power combiners/wilkinson.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Mixers/mixer.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Mixers/gilbert.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Mixers/active_mixer.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Mixers/single_balanced.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Frequency Multipliers/X5_500.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Frequency Multipliers/X2_100_Bipolar.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/SmithChartTest.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/Group Delay/groupdelay_ac.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/Group Delay/groupdelay_sp.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/charac.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/giacoletto.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/IdealBalun.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/swr_meter.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/resonance.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Miscellaneous/diode_hb.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Transmission Lines/microstrip.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/filter_optimization.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/LPF/LPF-Balun3.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/LPF/LPF_1000_Radial-Stub.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/LPF/IdealBalun.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/LPF/elliptic_5th.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/LPF/LPF_1000_Coplanar.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/LPF/LPF_1250_Elliptical.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/LPF/LPF-Balun2.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/LPF/chebyshev1_5th.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/BPF/BPF_1550_edge_cpld.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/BPF/bpf_10Ghz.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Filters/BPF/BPF_2000_Co-ax.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Oscillators/rf_osci.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Oscillators/VCO_100.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Oscillators/classic_osci.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Oscillators/lf_osci.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Oscillators/lc_osc.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Oscillators/colpitts_base.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Oscillators/colpitts.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Oscillators/sym_osci.sch
+/usr/local/share/qucs-s/examples/qucsator/RF/Power Detectors/multiplier.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/FET noise/fet.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/FET noise/fet_noise.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/fgummel.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/pentode.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/flicker.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/fhr01fh.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/triode.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/shot.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/BJT_T_swp_qucs.sch
+/usr/local/share/qucs-s/examples/qucsator/Devices/rgummel.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/singleOPV.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/chargepump.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Comb_Gen.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Active filters/active_lp.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Active filters/notch.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Active filters/active_bp.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/gain.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/gyrator.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/time_resistor.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/diff1.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/opamp_gyrator.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/schmitt.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Waveform generation/sawtooth-1.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Waveform generation/sawtooth-3.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Waveform generation/sawtooth-2.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Waveform generation/sawtooth-discreet.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/Waveform generation/Puls3b.sch
+/usr/local/share/qucs-s/examples/qucsator/General Electronics/bridge.sch
+/usr/local/share/qucs-s/examples/Postprocessing/ExternalPostprocessing_prj/PythonPlot.py
+/usr/local/share/qucs-s/examples/Postprocessing/ExternalPostprocessing_prj/LPF.sch
+/usr/local/share/qucs-s/examples/Postprocessing/ExternalPostprocessing_prj/OctavePlot.m
+/usr/local/share/qucs-s/examples/Postprocessing/ExternalPostprocessing_prj/parse_qucs_dat.m
+/usr/local/share/qucs-s/examples/templates_ngspice/AC_TRAN_Active_Filter_analysis.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/AC_TRAN_FOUR_OpAmp.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/PwrAmpTHD.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/TRAN_FOUR_OpAmp.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/AC_TRAN_OpAmp.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/genericopa.cir
+/usr/local/share/qucs-s/examples/templates_ngspice/genericopa_sub.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/Pwr-Amp_DC_analysis.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/Pass_Parameters_Subcircuit.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/S-parameter_passive_analysis.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/AC_Passive_analysis.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/S-parameter_active_analysis.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/Pwr-Amp_wingspread_analysis.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/Monte_Carlo.sch
+/usr/local/share/qucs-s/examples/templates_ngspice/TRAN_FFT_OpAmp.sch
+/usr/local/share/metainfo/io.github.ra3xdh.qucs_s.metainfo.xml
+/usr/local/share/icons/hicolor/16x16/apps/qucs-s.png
+/usr/local/share/icons/hicolor/22x22/apps/qucs-s.png
+/usr/local/share/icons/hicolor/32x32/apps/qucs-s.png
+/usr/local/share/icons/hicolor/48x48/apps/qucs-s.png
+/usr/local/share/icons/hicolor/64x64/apps/qucs-s.png
+/usr/local/share/icons/hicolor/128x128/apps/qucs-s.png
+/usr/local/share/icons/hicolor/256x256/apps/qucs-s.png
+/usr/local/share/icons/hicolor/512x512/apps/qucs-s.png
+/usr/local/share/icons/hicolor/scalable/apps/qucs-s.svg
+/usr/local/share/applications/qucs-s.desktop
+/usr/local/bin/qucs-s
+/usr/local/share/man/man1/qucs-s.1
+/usr/local/bin/qucs_mkdigilib
+/usr/local/share/qucs-s/octave/getQucsVariable.m
+/usr/local/share/qucs-s/octave/plotCartesian2D.m
+/usr/local/share/qucs-s/octave/plotFFT2V.m
+/usr/local/share/qucs-s/octave/loadQucsDataSet.m
+/usr/local/share/qucs-s/octave/plotCartesian2D2V.m
+/usr/local/share/qucs-s/octave/plotTimeFFT.m
+/usr/local/share/qucs-s/octave/loadQucsVariable.m
+/usr/local/share/qucs-s/octave/plotFFT.m
+/usr/local/share/qucs-s/octave/showQucsDataSet.m
+/usr/local/share/qucs-s/python/parse_result.py
+/usr/local/share/qucs-s/python/parse_result_example.py
+/usr/local/share/qucs-s/python/rc_ac_sweep.dat
+/usr/local/share/qucs-s/python/rc_ac_sweep.net
+/usr/local/share/qucs-s/xspice_cmlib/cmlib.linux.rules.mk
+/usr/local/share/qucs-s/xspice_cmlib/cmlib.mingw32.rules.mk
+/usr/local/share/qucs-s/xspice_cmlib/include/ngspice_mathfunc.inc
+/usr/local/share/qucs-s/xspice_cmlib/include/xspice_mathfunc.h
+/usr/local/bin/qucs-sactivefilter
+/usr/local/bin/qucs-sattenuator
+/usr/local/bin/qucs-sfilter
+/usr/local/share/qucs-s/library/555_timer.lib
+/usr/local/share/qucs-s/library/Analog.lib
+/usr/local/share/qucs-s/library/AnalogSwitches.lib
+/usr/local/share/qucs-s/library/AudioIC.lib
+/usr/local/share/qucs-s/library/Bridges.lib
+/usr/local/share/qucs-s/library/BJT_Extended.lib
+/usr/local/share/qucs-s/library/BJT_Darlington.lib
+/usr/local/share/qucs-s/library/Cores.lib
+/usr/local/share/qucs-s/library/Crystal.lib
+/usr/local/share/qucs-s/library/Diodes.lib
+/usr/local/share/qucs-s/library/DiodesSchottky.lib
+/usr/local/share/qucs-s/library/Diodes_Extended.lib
+/usr/local/share/qucs-s/library/Digital_AUX.lib
+/usr/local/share/qucs-s/library/Digital_CD.lib
+/usr/local/share/qucs-s/library/Digital_HC.lib
+/usr/local/share/qucs-s/library/Digital_LV.lib
+/usr/local/share/qucs-s/library/Digital_XSPICE.lib
+/usr/local/share/qucs-s/library/DualGateMOSFET.lib
+/usr/local/share/qucs-s/library/FerritesEpcos.lib
+/usr/local/share/qucs-s/library/FerritesFerroxcube.lib
+/usr/local/share/qucs-s/library/FerritesAmidon.lib
+/usr/local/share/qucs-s/library/GeDiodes.lib
+/usr/local/share/qucs-s/library/Ideal.lib
+/usr/local/share/qucs-s/library/JFETs.lib
+/usr/local/share/qucs-s/library/LEDs.lib
+/usr/local/share/qucs-s/library/LaserDiodes.lib
+/usr/local/share/qucs-s/library/Loudspeaker.lib
+/usr/local/share/qucs-s/library/MixerIC.lib
+/usr/local/share/qucs-s/library/Neon.lib
+/usr/local/share/qucs-s/library/MOSFETs.lib
+/usr/local/share/qucs-s/library/NMOSFETs.lib
+/usr/local/share/qucs-s/library/OpAmps.lib
+/usr/local/share/qucs-s/library/OpAmp_140.lib
+/usr/local/share/qucs-s/library/OpAmp_544.lib
+/usr/local/share/qucs-s/library/Optocoupler.lib
+/usr/local/share/qucs-s/library/OutputDevices.lib
+/usr/local/share/qucs-s/library/PhotovoltaicRelay.lib
+/usr/local/share/qucs-s/library/PMOSFETs.lib
+/usr/local/share/qucs-s/library/PWM_Controller.lib
+/usr/local/share/qucs-s/library/Regulators.lib
+/usr/local/share/qucs-s/library/RC.lib
+/usr/local/share/qucs-s/library/Substrates.lib
+/usr/local/share/qucs-s/library/Transistors.lib
+/usr/local/share/qucs-s/library/Varistors.lib
+/usr/local/share/qucs-s/library/Z-Diodes.lib
+/usr/local/share/qucs-s/library/SpiceOpamp.lib
+/usr/local/share/qucs-s/library/SPICE_TLine.lib
+/usr/local/share/qucs-s/library/Thermistor.lib
+/usr/local/share/qucs-s/library/Thyristor.lib
+/usr/local/share/qucs-s/library/Transformers.lib
+/usr/local/share/qucs-s/library/TubesExtended.lib
+/usr/local/share/qucs-s/library/Xanalogue.lib
+/usr/local/share/qucs-s/library/XyceDigital.lib
+/usr/local/share/qucs-s/library/Xyce_Digital_TTL_Technology.lib
+/usr/local/share/qucs-s/library/BF998.lib
+/usr/local/share/qucs-s/library/Tubes.lib
+/usr/local/share/qucs-s/library/Varactor.lib
+/usr/local/share/qucs-s/library/Varactor_RF.lib
+/usr/local/share/qucs-s/library/PIN_Diodes.lib
+/usr/local/share/qucs-s/library/VoltageComparators.lib
+/usr/local/share/qucs-s/library/VoltageReferences.lib
+/usr/local/share/qucs-s/library/VoltageRegulators.lib
+/usr/local/share/qucs-s/library/VDMOS.lib
+/usr/local/share/qucs-s/library/VDMOS_IR.lib
+/usr/local/share/qucs-s/library/qucs.blacklist
+/usr/local/share/qucs-s/library/ngspice.blacklist
+/usr/local/share/qucs-s/library/xyce.blacklist
+/usr/local/share/qucs-s//symbols/SVG/Amplifiers/Amplifier_wo_DC.svg
+/usr/local/share/qucs-s//symbols/SVG/Amplifiers/Amplifier_DC_wo_GND.svg
+/usr/local/share/qucs-s//symbols/SVG/Amplifiers/Amplifier_2DC_GND.svg
+/usr/local/share/qucs-s//symbols/SVG/Amplifiers/Amplifier_DC_GND.svg
+/usr/local/share/qucs-s//symbols/SVG/Attenuators/VariableAttenuator.svg
+/usr/local/share/qucs-s//symbols/SVG/Attenuators/FixedAttenuator.svg
+/usr/local/share/qucs-s//symbols/SVG/Couplers/Coupler.svg
+/usr/local/share/qucs-s//symbols/SVG/Switches/SP4T.svg
+/usr/local/share/qucs-s//symbols/SVG/Switches/SP3T.svg
+/usr/local/share/qucs-s//symbols/SVG/Switches/SPST.svg
+/usr/local/share/qucs-s//symbols/SVG/Switches/SPDT.svg
+/usr/local/share/qucs-s//symbols/SVG/Mixers/Simple mixer.svg
+/usr/local/share/qucs-s//symbols/SVG/Mixers/Upconverting mixer.svg
+/usr/local/share/qucs-s//symbols/SVG/Mixers/Downconverting mixer.svg
+/usr/local/share/qucs-s//symbols/SVG/Power Splitters/4way.svg
+/usr/local/share/qucs-s//symbols/SVG/Power Splitters/3way.svg
+/usr/local/share/qucs-s//symbols/SVG/Power Splitters/2way.svg
+/usr/local/share/qucs-s//symbols/SVG/Filters/BSF.svg
+/usr/local/share/qucs-s//symbols/SVG/Filters/LPF.svg
+/usr/local/share/qucs-s//symbols/SVG/Filters/BPF.svg
+/usr/local/share/qucs-s//symbols/SVG/Filters/HPF.svg
+/usr/local/share/qucs-s//symbols/opamp6t.sym
+/usr/local/share/qucs-s//symbols/pmos4.sym
+/usr/local/share/qucs-s//symbols/opto_bjt4.sym
+/usr/local/share/qucs-s//symbols/varactor.sym
+/usr/local/share/qucs-s//symbols/tube_penthode.sym
+/usr/local/share/qucs-s//symbols/darlington_npn.sym
+/usr/local/share/qucs-s//symbols/zener3.sym
+/usr/local/share/qucs-s//symbols/opamp5t.sym
+/usr/local/share/qucs-s//symbols/triac.sym
+/usr/local/share/qucs-s//symbols/inv.sym
+/usr/local/share/qucs-s//symbols/or2.sym
+/usr/local/share/qucs-s//symbols/thyristor.sym
+/usr/local/share/qucs-s//symbols/led.sym
+/usr/local/share/qucs-s//symbols/nand2.sym
+/usr/local/share/qucs-s//symbols/xor.sym
+/usr/local/share/qucs-s//symbols/and2.sym
+/usr/local/share/qucs-s//symbols/opamp3t.sym
+/usr/local/share/qucs-s//symbols/opamp7t.sym
+/usr/local/share/qucs-s//symbols/nor2.sym
+/usr/local/share/qucs-s//symbols/schottky.sym
+/usr/local/share/qucs-s//symbols/diac.sym
+/usr/local/share/qucs-s//symbols/opto_bjt5.sym
+/usr/local/share/qucs-s//symbols/nmos4.sym
+/usr/local/share/qucs-s//symbols/tube_triode.sym
+/usr/local/share/qucs-s//symbols/darlington_pnp.sym
+/usr/local/share/qucs-s//symbols/buf.sym
+/usr/local/share/qucs-s//symbols/diode.sym
+/usr/local/share/qucs-s//symbols/zener.sym
+/usr/local/share/qucs-s/library/TubesExtended/6F12P.CIR
+/usr/local/share/qucs-s/library/TubesExtended/tube.lib
+/usr/local/share/qucs-s/library/TubesExtended/EF184.cir
+/usr/local/share/qucs-s/library/TubesExtended/EF183.CIR
+/usr/local/share/qucs-s/library/TubesExtended/6K1J.CIR
+/usr/local/share/qucs-s/library/TubesExtended/2P3.CIR
+/usr/local/share/qucs-s/library/TubesExtended/2P2.CIR
+/usr/local/share/qucs-s/library/TubesExtended/5899.CIR
+/usr/local/share/qucs-s/library/BJT_Darlington/DarlingtonTIP14X.cir
+/usr/local/share/qucs-s/library/Optocoupler/moc3052_3062.cir
+/usr/local/share/qucs-s/library/DualGateMOSFET/DualGateMos.cir
+/usr/local/share/qucs-s//spicelibrary/winding.cir
+/usr/local/share/qucs-s//spicelibrary/xfmr.cir
+/usr/local/share/qucs-s//spicelibrary/coax.cir
+/usr/local/share/qucs-s//spicelibrary/core.cir
+/usr/local/share/qucs-s//spicelibrary/spdt.cir
+/usr/local/share/qucs-s/library/XyceDigital/A2DBRIDGE.sym
+/usr/local/share/qucs-s/library/XyceDigital/AND4.sym
+/usr/local/share/qucs-s/library/XyceDigital/D2ABRIDGEX4.sym
+/usr/local/share/qucs-s/library/XyceDigital/INV.sym
+/usr/local/share/qucs-s/library/XyceDigital/MUX8TO1.sym
+/usr/local/share/qucs-s/library/XyceDigital/NOR4.sym
+/usr/local/share/qucs-s/library/XyceDigital/PATGENX128.sym
+/usr/local/share/qucs-s/library/XyceDigital/XOR.sym
+/usr/local/share/qucs-s/library/XyceDigital/A2DBRIDGEX2.sym
+/usr/local/share/qucs-s/library/XyceDigital/ANDOR4X2.sym
+/usr/local/share/qucs-s/library/XyceDigital/D2ABRIDGEX8.sym
+/usr/local/share/qucs-s/library/XyceDigital/LOGIC0.sym
+/usr/local/share/qucs-s/library/XyceDigital/NXOR.sym
+/usr/local/share/qucs-s/library/XyceDigital/PATGENX2.sym
+/usr/local/share/qucs-s/library/XyceDigital/A2DBRIDGEX4.sym
+/usr/local/share/qucs-s/library/XyceDigital/BUF.sym
+/usr/local/share/qucs-s/library/XyceDigital/FADDER.sym
+/usr/local/share/qucs-s/library/XyceDigital/LOGIC1.sym
+/usr/local/share/qucs-s/library/XyceDigital/NAND2.sym
+/usr/local/share/qucs-s/library/XyceDigital/OR2.sym
+/usr/local/share/qucs-s/library/XyceDigital/PATGENX32.sym
+/usr/local/share/qucs-s/library/XyceDigital/A2DBRIDGEX8.sym
+/usr/local/share/qucs-s/library/XyceDigital/D2ABRIDGE.sym
+/usr/local/share/qucs-s/library/XyceDigital/GEN0OR1X4.sym
+/usr/local/share/qucs-s/library/XyceDigital/MUX2TO1.sym
+/usr/local/share/qucs-s/library/XyceDigital/NAND4.sym
+/usr/local/share/qucs-s/library/XyceDigital/OR4.sym
+/usr/local/share/qucs-s/library/XyceDigital/PATGENX4.sym
+/usr/local/share/qucs-s/library/XyceDigital/AND2.sym
+/usr/local/share/qucs-s/library/XyceDigital/D2ABRIDGEX2.sym
+/usr/local/share/qucs-s/library/XyceDigital/GEN0OR1X8.sym
+/usr/local/share/qucs-s/library/XyceDigital/MUX4TO1.sym
+/usr/local/share/qucs-s/library/XyceDigital/NOR2.sym
+/usr/local/share/qucs-s/library/XyceDigital/PATGENX1.sym
+/usr/local/share/qucs-s/library/XyceDigital/PATGENX8.sym
+/usr/local/bin/qucs-strans
+/usr/local/share/qucs-s/tline/hp.trc
+/usr/local/share/qucs-s/tline/ustrip50fr4.trc
+/usr/local/share/qucs-s/tline/ustrip_jansen.trc
+/usr/local/share/qucs-s/tline/cstrip_kj_1.trc
+/usr/local/share/qucs-s/tline/cstrip_kj_2.trc
+/usr/local/bin/qucs-spowercombining
+/usr/local/bin/qucs-sspar-viewer
+/usr/local/share/qucs-sspar-viewer/doc/_static/awesome-myst-nb.css
+/usr/local/share/qucs-sspar-viewer/doc/_static/searchtools.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/jquery.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/minus.png
+/usr/local/share/qucs-sspar-viewer/doc/_static/pygments.css
+/usr/local/share/qucs-sspar-viewer/doc/_static/c9484cdebe55df66.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/76c1862325ea6f70eeff.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/f1cdf5c21de970ee0592.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/file.png
+/usr/local/share/qucs-sspar-viewer/doc/_static/theme.js.LICENSE.txt
+/usr/local/share/qucs-sspar-viewer/doc/_static/awesome-sphinx-design.css
+/usr/local/share/qucs-sspar-viewer/doc/_static/24c9023ab96a0da6.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/86dc76ee7f2ea282.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/d04352f240062b100fba.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/_sphinx_javascript_frameworks_compat.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/activate_datatables.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/8d70e9f61dd16568.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/doctools.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/fd994e8d90d9cab651b0.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/plus.png
+/usr/local/share/qucs-sspar-viewer/doc/_static/awesome-myst-nb.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/documentation_options.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/9545a3d1fceacf5c.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/fa8c7e373fc88056.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/b0c7be19efb5c878.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/ce1e40901d7a0d88d483.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/b659956119f91f2342bc.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/theme.css
+/usr/local/share/qucs-sspar-viewer/doc/_static/83710c128240451d95af.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/5be6ec379613f10aea3f.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/basic.css
+/usr/local/share/qucs-sspar-viewer/doc/_static/a63d39a1c104a2b3e87e.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/583e3f428bf2362b546d.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/awesome-docsearch.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/english-stemmer.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/awesome-docsearch.css
+/usr/local/share/qucs-sspar-viewer/doc/_static/db9d659a1acad1e2.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/af2e87f5d61b5665.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/92fb68b158d9f3e0.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/bb50084be2b43ba7b98c.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/sphinx_highlight.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/0fc70aa4dfe4d16d7073.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/awesome-sphinx-design.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/theme.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/92b75b3f180e9af3.woff
+/usr/local/share/qucs-sspar-viewer/doc/_static/88c52b7d52bec6f6.woff2
+/usr/local/share/qucs-sspar-viewer/doc/_static/base-stemmer.js
+/usr/local/share/qucs-sspar-viewer/doc/_static/language_data.js
+/usr/local/share/qucs-sspar-viewer/doc/searchindex.js
+/usr/local/share/qucs-sspar-viewer/doc/search.html
+/usr/local/share/qucs-sspar-viewer/doc/_images/limit-panel.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/Smith-chart-plot.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/Port-impedance-plot.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/marker-panel.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/SPViewer-UI-layout-overview.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/tools-filter-tab.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/Magnitude-and-phase-plot.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/note-taking-widget.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/CalculatorsMenu.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/Polar-plot.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/S-parameter-file-tab.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/Group-delay-plot.png
+/usr/local/share/qucs-sspar-viewer/doc/_images/trace-management.png
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/pip/_vendor/idna/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/pip/_vendor/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/sphinx/search/minified-js/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/module.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/class.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/base.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/idna-3.11.dist-info/licenses/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/mdit_py_plugins/deflist/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/mdit_py_plugins/container/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/mdit_py_plugins/texmath/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/alabaster-1.0.0.dist-info/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/licenses/BSD-0-Clause.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/licenses/BSD-2-Clause.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/COPYING.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/soupsieve-2.8.3.dist-info/licenses/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/imagesize-1.4.1.dist-info/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/docutils/writers/s5_html/themes/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/docutils/parsers/rst/include/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/sphinx-9.1.0.dist-info/licenses/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib64/python3.12/site-packages/roman_numerals-4.1.0.dist-info/licenses/LICENCE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/pip/_vendor/idna/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/pip/_vendor/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/sphinx/search/minified-js/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/module.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/class.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/base.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/idna-3.11.dist-info/licenses/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/mdit_py_plugins/deflist/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/mdit_py_plugins/container/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/mdit_py_plugins/texmath/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/alabaster-1.0.0.dist-info/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/licenses/BSD-0-Clause.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/licenses/BSD-2-Clause.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/COPYING.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/soupsieve-2.8.3.dist-info/licenses/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/imagesize-1.4.1.dist-info/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/docutils/writers/s5_html/themes/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/docutils/parsers/rst/include/README.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/sphinx-9.1.0.dist-info/licenses/LICENSE.html
+/usr/local/share/qucs-sspar-viewer/doc/sphinx-venv/lib/python3.12/site-packages/roman_numerals-4.1.0.dist-info/licenses/LICENCE.html
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/pip/_vendor/idna/LICENSE.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/pip/_vendor/README.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/sphinx/search/minified-js/README.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/base.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/module.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/class.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/idna-3.11.dist-info/licenses/LICENSE.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/mdit_py_plugins/deflist/README.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/mdit_py_plugins/container/README.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/mdit_py_plugins/texmath/README.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/alabaster-1.0.0.dist-info/LICENSE.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/licenses/BSD-0-Clause.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/licenses/BSD-2-Clause.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/COPYING.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/soupsieve-2.8.3.dist-info/licenses/LICENSE.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/imagesize-1.4.1.dist-info/LICENSE.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/docutils/writers/s5_html/themes/README.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/docutils/parsers/rst/include/README.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/sphinx-9.1.0.dist-info/licenses/LICENSE.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib64/python3.12/site-packages/roman_numerals-4.1.0.dist-info/licenses/LICENCE.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/pip/_vendor/idna/LICENSE.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/pip/_vendor/README.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/sphinx/search/minified-js/README.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/base.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/module.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/sphinx/ext/autosummary/templates/autosummary/class.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/idna-3.11.dist-info/licenses/LICENSE.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/mdit_py_plugins/deflist/README.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/mdit_py_plugins/container/README.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/mdit_py_plugins/texmath/README.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/alabaster-1.0.0.dist-info/LICENSE.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/licenses/BSD-0-Clause.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/licenses/BSD-2-Clause.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/docutils-0.22.4.dist-info/licenses/COPYING.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/soupsieve-2.8.3.dist-info/licenses/LICENSE.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/imagesize-1.4.1.dist-info/LICENSE.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/docutils/writers/s5_html/themes/README.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/docutils/parsers/rst/include/README.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/sphinx-9.1.0.dist-info/licenses/LICENSE.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/sphinx-venv/lib/python3.12/site-packages/roman_numerals-4.1.0.dist-info/licenses/LICENCE.rst.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Data-display-panel/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/ImageFrequency/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/ReflectionCoefficientTools/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/RFPowerUnitConverter/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/FrequencyToWavelength/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/SecondaryImageFrequency/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/VoltageDivider/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/FreeSpaceLoss/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/ParallelSeriesEquivalents/SeriesCapacitors/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/ParallelSeriesEquivalents/ParallelInductors/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/ParallelSeriesEquivalents/ParallelResistors/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/OctaveBW/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Calculators/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Lambda8Lambda4/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/PiTee/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/Rshunt/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/SingleResistor/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/Lpad1stSeries/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/QuarterWaveAttenuators/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/Rseries/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/Lpad1stShunt/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/LPad/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/ReflectionAttenuator/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/BridgedTee/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Attenuators/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/Delta/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/MultistageWilkinson/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/Wilkinson/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/TJunction/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/ThreeWayWilkinsonImprovedIsolation/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/Recombinant3Way/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/Bagley/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/Branchline/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/Gysel/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/Adams/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/DoubleBoxBranchLine/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/Wye/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/LimEom/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/PowerCombining/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/PiMatching/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/CascadedLC/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/Lambda8Lambda4/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/TappedC/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/LSection/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/MultisectionLambda4/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/TeeMatching/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/DoubleStub/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/SingleStub/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/TappedL/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/DoubleTappedResonator/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/ImpedanceMatching/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Filters/SteppedZ/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Filters/EndCoupled/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Filters/LowpassCoefficients/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Filters/SideCoupled/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Filters/QuarterWave/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Filters/CapCoupledShuntResonators/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Filters/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/Filters/LC_Canonical/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/RFCircuitSynthesis/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/Data-management-panel/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/_sources/index.md.txt
+/usr/local/share/qucs-sspar-viewer/doc/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Data-display-panel/index.html
+/usr/local/share/qucs-sspar-viewer/doc/genindex.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/ImageFrequency/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/ReflectionCoefficientTools/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/RFPowerUnitConverter/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/FrequencyToWavelength/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/SecondaryImageFrequency/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/VoltageDivider/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/FreeSpaceLoss/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/ParallelSeriesEquivalents/SeriesCapacitors/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/ParallelSeriesEquivalents/ParallelInductors/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/ParallelSeriesEquivalents/ParallelResistors/index.html
+/usr/local/share/qucs-sspar-viewer/doc/Calculators/OctaveBW/index.html
+/usr/local/share/qucs-sspar-viewer/doc/.buildinfo.bak
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Lambda8Lambda4/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/PiTee/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/Rshunt/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/SingleResistor/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/Lpad1stSeries/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/QuarterWaveAttenuators/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/Rseries/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/Lpad1stShunt/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/LPad/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/ReflectionAttenuator/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Attenuators/BridgedTee/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/Delta/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/MultistageWilkinson/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/Wilkinson/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/TJunction/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/ThreeWayWilkinsonImprovedIsolation/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/Recombinant3Way/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/Bagley/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/Branchline/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/Gysel/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/Adams/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/DoubleBoxBranchLine/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/Wye/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/PowerCombining/LimEom/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/PiMatching/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/CascadedLC/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/Lambda8Lambda4/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/TappedC/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/LSection/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/MultisectionLambda4/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/TeeMatching/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/DoubleStub/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/SingleStub/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/TappedL/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/ImpedanceMatching/DoubleTappedResonator/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Filters/SteppedZ/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Filters/EndCoupled/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Filters/LowpassCoefficients/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Filters/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Filters/SideCoupled/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Filters/QuarterWave/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Filters/CapCoupledShuntResonators/index.html
+/usr/local/share/qucs-sspar-viewer/doc/RFCircuitSynthesis/Filters/LC_Canonical/index.html
+/usr/local/share/qucs-sspar-viewer/doc/.nojekyll
+/usr/local/share/qucs-sspar-viewer/doc/Data-management-panel/index.html
+/usr/local/bin/qucsator_rf
+/usr/local/bin/qucsconv_rf
+/usr/local/share/man/man1/qucsator_rf.1
+/usr/local/share/man/man1/qucsconv_rf.1
+/usr/local/bin/rxcalc
+/usr/local/bin/RFdudeSmithChartV2
+/usr/local/share/doc/RFdudeSmithChartV2/README.md
+/usr/local/share/doc/RFdudeSmithChartV2/LICENSE
+/usr/local/share/doc/RFdudeSmithChartV2/NOTICE.txt
+/usr/local/share/doc/RFdudeSmithChartV2/licenses/LGPL-3.0.txt
+/usr/local/share/doc/RFdudeSmithChartV2/licenses/GPL-3.0.txt
+/usr/local/share/RFdudeSmithChartV2/examples/ex3_network.rfs.json
+/usr/local/share/RFdudeSmithChartV2/examples/network.rfs_45Mfilter.json
+/usr/local/share/RFdudeSmithChartV2/examples/ex4_raw_xtalfilt_network.rfs.json
+/usr/local/share/RFdudeSmithChartV2/examples/legacy-example.lls
+/usr/local/share/applications/rfdude-smith-chart-v2.desktop
+/usr/local/share/icons/hicolor/scalable/apps/rfdude-smith-chart-v2.svg
+/usr/local/share/qucs-s/lang/qucs_ar.qm
+/usr/local/share/qucs-s/lang/qucs_ca.qm
+/usr/local/share/qucs-s/lang/qucs_cs.qm
+/usr/local/share/qucs-s/lang/qucs_de.qm
+/usr/local/share/qucs-s/lang/qucs_en.qm
+/usr/local/share/qucs-s/lang/qucs_es.qm
+/usr/local/share/qucs-s/lang/qucs_fr.qm
+/usr/local/share/qucs-s/lang/qucs_he.qm
+/usr/local/share/qucs-s/lang/qucs_hu.qm
+/usr/local/share/qucs-s/lang/qucs_it.qm
+/usr/local/share/qucs-s/lang/qucs_ja.qm
+/usr/local/share/qucs-s/lang/qucs_kk.qm
+/usr/local/share/qucs-s/lang/qucs_pl.qm
+/usr/local/share/qucs-s/lang/qucs_pt_BR.qm
+/usr/local/share/qucs-s/lang/qucs_pt_PT.qm
+/usr/local/share/qucs-s/lang/qucs_ro.qm
+/usr/local/share/qucs-s/lang/qucs_ru.qm
+/usr/local/share/qucs-s/lang/qucs_sv.qm
+/usr/local/share/qucs-s/lang/qucs_tr.qm
+/usr/local/share/qucs-s/lang/qucs_uk.qm
+/usr/local/share/qucs-s/lang/qucs_zh_CN.qm

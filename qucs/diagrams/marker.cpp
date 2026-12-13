@@ -438,6 +438,9 @@ void Marker::paint(QPainter* painter) {
   painter->save();
   painter->translate(pGraph->parentDiagram()->cx, pGraph->parentDiagram()->cy);
 
+  const bool themed = !pGraph->parentDiagram()->whiteBackground &&
+                      misc::isSchematicDark(painter);
+
   const QSize text_size = painter->fontMetrics().size(0, Text);
   const QRectF text_box{QPointF{static_cast<qreal>(x1), static_cast<qreal>(y1)},
                         text_size};
@@ -446,10 +449,10 @@ void Marker::paint(QPainter* painter) {
     painter->eraseRect(text_box);
   }
 
-  painter->setPen(QPen(Qt::black, 1));
+  painter->setPen(QPen(themed ? misc::themeColor(Qt::black) : Qt::black, 1));
   painter->drawText(x1, y1, 1, 1, Qt::TextDontClip, Text);
 
-  painter->setPen(QPen(Qt::darkMagenta, 0));
+  painter->setPen(QPen(themed ? misc::themeColor(Qt::darkMagenta) : Qt::darkMagenta, 0));
   painter->drawRect(text_box);
 
   // `cy` is inverted because painter's Y-axis grows downwards but marker's `cy`

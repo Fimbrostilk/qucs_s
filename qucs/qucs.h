@@ -119,6 +119,8 @@ public:
   QucsDoc *findDoc(QString, int *Pos = 0);
   QString fileType(const QString &);
   static bool isTextDocument(QWidget *);
+  /// @brief Applies/removes the dark palette of the main dock window.
+  void updateDarkSchematicUi();
 
   QString ProjName; // name of the project, that is open
   // QHash<QString,QString> schNameHash; // QHash for the schematic files lookup

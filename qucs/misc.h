@@ -27,6 +27,7 @@
 #define Q_UINT32 uint32_t
 
 class Schematic;
+class QPainter;
 
 namespace misc {
   QString complexRect(double, double, int Precision=3);
@@ -78,6 +79,19 @@ namespace misc {
   QStringList parseCmdArgs(const QString &program);
   QString getIconPath(const QString &file);
   bool isDarkTheme();
+  /*! true if schematics are currently rendered with a dark canvas
+   *  and the given painter draws on screen (exported/printed images
+   *  always keep the light color scheme) */
+  bool isSchematicDark(const QPainter* painter = nullptr);
+  /*! map a color used to draw schematic elements onto the dark scheme */
+  QColor themeColor(const QColor &c);
+  QColor themeColor(const QPainter *painter, const QColor &c);
+  /*! map a color used to fill schematic shapes onto the dark scheme */
+  QColor themeBrushColor(const QPainter *painter, const QColor &c);
+  /*! background color of the schematic canvas */
+  QColor schematicBackgroundColor();
+  /*! grid color for the dark scheme, keeping user grid colors if adequate */
+  QColor schematicGridColor(const QColor &userColor);
   QString getWindowTitle();
   QString wildcardToRegularExpression(const QString &wc_str, const bool enableEscaping);
 

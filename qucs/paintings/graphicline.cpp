@@ -37,7 +37,9 @@ GraphicLine::GraphicLine(int ax, int ay, int bx, int by, QPen pen_) : pen(pen_)
 
 void GraphicLine::paint(QPainter *painter) {
   painter->save();
-  painter->setPen(pen);
+  QPen themedPen = pen;
+  themedPen.setColor(misc::themeColor(painter, pen.color()));
+  painter->setPen(themedPen);
   painter->drawLine(x1, y1, x2, y2);
 
   if (isSelected) {

@@ -1,0 +1,4 @@
+test_geometry_autogen/timestamp: \
+	/home/angel/Programs/qucs_s/qucs/geometry/CMakeLists.txt \
+	/home/angel/Programs/qucs_s/qucs/geometry/test_geometry.cpp \
+	/usr/bin/cmake

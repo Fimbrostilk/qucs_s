@@ -41,7 +41,9 @@ Arrow::Arrow() : headStyle(ArrowHeadStyle::empty), headHeight(20.0), headWidth(8
 void Arrow::paint(QPainter* painter) {
   painter->save();
 
-  painter->setPen(isSelected ? QPen(Qt::darkGray,pen.width() + 5) : pen);
+  QPen themedPen = pen;
+  themedPen.setColor(misc::themeColor(painter, pen.color()));
+  painter->setPen(isSelected ? QPen(Qt::darkGray,pen.width() + 5) : themedPen);
 
   // Schaft
   painter->drawLine(x1, y1, x2, y2);
@@ -54,7 +56,7 @@ void Arrow::paint(QPainter* painter) {
       painter->drawLine(arrowTip, headRightWing);
       break;
     case ArrowHeadStyle::filled:
-      painter->setBrush(isSelected ? Qt::white : pen.brush());
+      painter->setBrush(isSelected ? Qt::white : themedPen.brush());
       painter->drawConvexPolygon(QPolygon(QList{headLeftWing, arrowTip, headRightWing}));
     break;
     default:

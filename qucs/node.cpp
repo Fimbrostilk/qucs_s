@@ -18,6 +18,7 @@
 
 #include "component.h"
 #include "wire.h"
+#include "misc.h"
 #include <unordered_set> // Needed to propagate the color property to wires and other nodes
 
 #include <QPainter>
@@ -34,6 +35,7 @@ Node::Node(int x, int y)
 
 void Node::paint(QPainter* painter) const {
   painter->save();
+  const QColor color = misc::themeColor(painter, m_color);
 
   if (isSelected) {
       painter->setPen(QPen(Qt::darkGray, 5));
@@ -41,19 +43,19 @@ void Node::paint(QPainter* painter) const {
   }
   else if (conn_count() == 1) {
       if (hasLabel()) {
-        painter->fillRect(cx-2, cy-2, 4, 4, m_color); // open but labeled
+        painter->fillRect(cx-2, cy-2, 4, 4, color); // open but labeled
       } else {
-        painter->setPen(QPen(Qt::red, m_lineWidth));  // node is open
+        painter->setPen(QPen(misc::themeColor(painter, Qt::red), m_lineWidth));  // node is open
         painter->drawEllipse(cx-4, cy-4, 8, 8);
       }
   }
   else if (conn_count() > 2) {
-      painter->setBrush(m_color);  // more than 2 connections
-      painter->setPen(QPen(m_color, m_lineWidth));
+      painter->setBrush(color);  // more than 2 connections
+      painter->setPen(QPen(color, m_lineWidth));
       painter->drawEllipse(cx-3, cy-3, 6, 6);
   }
   else if (m_wires.size() != 2) {
-      painter->fillRect(cx-2, cy-2, 4, 4, m_color);
+      painter->fillRect(cx-2, cy-2, 4, 4, color);
   }
 
   painter->restore();

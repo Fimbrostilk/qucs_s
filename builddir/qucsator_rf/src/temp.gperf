@@ -1,0 +1,1975 @@
+/* C++ code produced by gperf version 3.3 */
+/* Command-line: gperf -I -m 8 /home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph  */
+/* Computed positions: -k'1-9,11,13,19,$' */
+
+#if !((' ' == 32) && ('!' == 33) && ('"' == 34) && ('#' == 35) \
+      && ('%' == 37) && ('&' == 38) && ('\'' == 39) && ('(' == 40) \
+      && (')' == 41) && ('*' == 42) && ('+' == 43) && (',' == 44) \
+      && ('-' == 45) && ('.' == 46) && ('/' == 47) && ('0' == 48) \
+      && ('1' == 49) && ('2' == 50) && ('3' == 51) && ('4' == 52) \
+      && ('5' == 53) && ('6' == 54) && ('7' == 55) && ('8' == 56) \
+      && ('9' == 57) && (':' == 58) && (';' == 59) && ('<' == 60) \
+      && ('=' == 61) && ('>' == 62) && ('?' == 63) && ('A' == 65) \
+      && ('B' == 66) && ('C' == 67) && ('D' == 68) && ('E' == 69) \
+      && ('F' == 70) && ('G' == 71) && ('H' == 72) && ('I' == 73) \
+      && ('J' == 74) && ('K' == 75) && ('L' == 76) && ('M' == 77) \
+      && ('N' == 78) && ('O' == 79) && ('P' == 80) && ('Q' == 81) \
+      && ('R' == 82) && ('S' == 83) && ('T' == 84) && ('U' == 85) \
+      && ('V' == 86) && ('W' == 87) && ('X' == 88) && ('Y' == 89) \
+      && ('Z' == 90) && ('[' == 91) && ('\\' == 92) && (']' == 93) \
+      && ('^' == 94) && ('_' == 95) && ('a' == 97) && ('b' == 98) \
+      && ('c' == 99) && ('d' == 100) && ('e' == 101) && ('f' == 102) \
+      && ('g' == 103) && ('h' == 104) && ('i' == 105) && ('j' == 106) \
+      && ('k' == 107) && ('l' == 108) && ('m' == 109) && ('n' == 110) \
+      && ('o' == 111) && ('p' == 112) && ('q' == 113) && ('r' == 114) \
+      && ('s' == 115) && ('t' == 116) && ('u' == 117) && ('v' == 118) \
+      && ('w' == 119) && ('x' == 120) && ('y' == 121) && ('z' == 122) \
+      && ('{' == 123) && ('|' == 124) && ('}' == 125) && ('~' == 126))
+/* The character set is not based on ISO-646.  */
+#error "gperf generated tables don't work with this execution character set. Please report a bug to <bug-gperf@gnu.org>."
+#endif
+
+#line 7 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+struct appindex { const char * key; int index; };
+#include <string.h>
+
+#define TOTAL_KEYWORDS 709
+#define MIN_WORD_LENGTH 3
+#define MAX_WORD_LENGTH 21
+#define MIN_HASH_VALUE 32
+#define MAX_HASH_VALUE 1504
+/* maximum key range = 1473, duplicates = 0 */
+
+class gperfapphash
+{
+private:
+  static inline unsigned int hash (const char *str, size_t len);
+public:
+  static struct appindex *get (const char *str, size_t len);
+};
+
+inline unsigned int
+gperfapphash::hash (const char *str, size_t len)
+{
+  static unsigned short asso_values[] =
+    {
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505,  557, 1505, 1505, 1505,  294,    1, 1505,
+      1505, 1505,  863,  771, 1505,  690, 1505, 1111,    2, 1505,
+         9,  605, 1505, 1505, 1505, 1505, 1505, 1505,  391, 1505,
+      1018,  175,  986,  391, 1505, 1505,  108,   10,    0,    5,
+       161,    2, 1505,    2,    0, 1505,   10,   11,  447,    1,
+        20, 1505,  178,  155,    8,    0,    3,    1,  133, 1505,
+      1505, 1505, 1505, 1505, 1077,   12,    6,    0,  320,   95,
+       171,   38,  126,  335,   34,    1,  570,  557,  386,  131,
+         0,    0,   12,  517,  121,   24,   21,   99,  205,  143,
+       450,  116,    0,  785,    0, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505,
+      1505, 1505, 1505, 1505, 1505, 1505, 1505, 1505
+    };
+  unsigned int hval = len;
+
+  switch (hval)
+    {
+      default:
+        hval += asso_values[static_cast<unsigned char>(str[18]+1)];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 18:
+      case 17:
+      case 16:
+      case 15:
+      case 14:
+      case 13:
+        hval += asso_values[static_cast<unsigned char>(str[12]+1)];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 12:
+      case 11:
+        hval += asso_values[static_cast<unsigned char>(str[10])];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 10:
+      case 9:
+        hval += asso_values[static_cast<unsigned char>(str[8])];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 8:
+        hval += asso_values[static_cast<unsigned char>(str[7]+2)];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 7:
+        hval += asso_values[static_cast<unsigned char>(str[6]+1)];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 6:
+        hval += asso_values[static_cast<unsigned char>(str[5])];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 5:
+        hval += asso_values[static_cast<unsigned char>(str[4])];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 4:
+        hval += asso_values[static_cast<unsigned char>(str[3]+1)];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 3:
+        hval += asso_values[static_cast<unsigned char>(str[2])];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 2:
+        hval += asso_values[static_cast<unsigned char>(str[1])];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 1:
+        hval += asso_values[static_cast<unsigned char>(str[0])];
+        break;
+    }
+  return hval + asso_values[static_cast<unsigned char>(str[len - 1])];
+}
+
+struct appindex *
+gperfapphash::get (const char *str, size_t len)
+{
+#if (defined __GNUC__ && __GNUC__ + (__GNUC_MINOR__ >= 6) > 4) || (defined __clang__ && __clang_major__ >= 3)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
+#endif
+  static struct appindex applist[] =
+    {
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""},
+#line 224 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"tan_D", 		215},
+      {""}, {""}, {""},
+#line 212 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sin_D", 		203},
+      {""},
+#line 226 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"tan_V", 		217},
+      {""},
+#line 260 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"tanh_D", 		251},
+      {""},
+#line 214 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sin_V", 		205},
+      {""},
+#line 248 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sinh_D", 		239},
+      {""},
+#line 262 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"tanh_V", 		253},
+      {""}, {""}, {""},
+#line 250 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sinh_V", 		241},
+      {""},
+#line 225 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"tan_C", 		216},
+      {""}, {""},
+#line 421 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztoy_MV", 		412},
+#line 213 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sin_C", 		204},
+      {""}, {""}, {""},
+#line 261 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"tanh_C", 		252},
+#line 420 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztoy_M", 		411},
+      {""},
+#line 284 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_D", 		275},
+#line 249 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sinh_C", 		240},
+      {""}, {""}, {""}, {""},
+#line 290 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_V", 		281},
+      {""}, {""}, {""}, {""}, {""},
+#line 415 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztos_MV_D", 		406},
+#line 414 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztos_MV", 		405},
+      {""},
+#line 391 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoy_MV_D", 		382},
+#line 390 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoy_MV", 		381},
+      {""},
+#line 417 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztos_MV_V", 		408},
+#line 410 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztos_M", 		401},
+#line 287 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_C", 		278},
+#line 393 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoy_MV_V", 		384},
+#line 386 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoy_M", 		377},
+#line 286 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_D_C", 		277},
+      {""}, {""},
+#line 292 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_V_C", 		283},
+      {""}, {""}, {""}, {""},
+#line 412 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztos_M_C", 		403},
+#line 416 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztos_MV_C", 		407},
+#line 289 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_C_C", 		280},
+#line 388 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoy_M_C", 		379},
+#line 392 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoy_MV_C", 		383},
+#line 374 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_D", 		365},
+      {""},
+#line 375 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_D_D", 		366},
+      {""}, {""},
+#line 383 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_V_D", 		374},
+#line 382 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_V", 		373},
+      {""},
+#line 377 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_D_V", 		368},
+      {""}, {""},
+#line 385 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_V_V", 		376},
+#line 379 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_C_D", 		370},
+      {""}, {""}, {""}, {""}, {""},
+#line 381 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_C_V", 		372},
+#line 366 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_C", 		357},
+#line 378 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_C", 		369},
+      {""},
+#line 376 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_D_C", 		367},
+#line 367 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_C_D", 		358},
+      {""},
+#line 384 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_V_C", 		375},
+#line 369 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_C_V", 		360},
+      {""},
+#line 230 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cot_D", 		221},
+#line 167 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"phase_V", 		158},
+#line 165 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"phase_D", 		156},
+#line 218 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cos_D", 		209},
+#line 380 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_MV_C_C", 		371},
+#line 368 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_C_C", 		359},
+#line 232 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cot_V", 		223},
+#line 166 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"phase_C", 		157},
+#line 266 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"coth_D", 		257},
+#line 220 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cos_V", 		211},
+      {""},
+#line 254 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosh_D", 		245},
+#line 162 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"norm_D", 		153},
+      {""},
+#line 268 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"coth_V", 		259},
+      {""},
+#line 333 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"min_D", 		324},
+#line 256 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosh_V", 		247},
+#line 164 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"norm_V", 		155},
+      {""},
+#line 231 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cot_C", 		222},
+#line 447 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"Mu2_MV", 		438},
+#line 335 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"min_V", 		326},
+#line 219 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cos_C", 		210},
+      {""},
+#line 446 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"Mu2_M", 		437},
+      {""}, {""},
+#line 267 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"coth_C", 		258},
+      {""}, {""},
+#line 255 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosh_C", 		246},
+#line 163 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"norm_C", 		154},
+#line 311 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_D", 		302},
+      {""},
+#line 337 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"min_D_D", 		328},
+#line 334 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"min_C", 		325},
+      {""}, {""},
+#line 317 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_V", 		308},
+#line 339 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"min_D_C", 		330},
+#line 236 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sec_D", 		227},
+      {""}, {""}, {""},
+#line 338 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"min_C_D", 		329},
+      {""},
+#line 238 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sec_V", 		229},
+      {""},
+#line 272 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sech_D", 		263},
+#line 340 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"min_C_C", 		331},
+      {""},
+#line 302 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_D", 		293},
+#line 314 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_C", 		305},
+      {""},
+#line 274 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sech_V", 		265},
+#line 313 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_D_C", 		304},
+#line 142 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"imag_D", 		133},
+#line 308 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_V", 		299},
+#line 319 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_V_C", 		310},
+      {""},
+#line 237 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sec_C", 		228},
+#line 344 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"prod_D", 		335},
+#line 144 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"imag_V", 		135},
+#line 407 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytos_MV_D", 		398},
+#line 406 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytos_MV", 		397},
+#line 316 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_C_C", 		307},
+      {""},
+#line 346 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"prod_V", 		337},
+#line 273 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sech_C", 		264},
+#line 409 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytos_MV_V", 		400},
+#line 402 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytos_M", 		393},
+#line 305 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_C", 		296},
+#line 146 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"imag_MV", 		137},
+      {""},
+#line 304 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_D_C", 		295},
+#line 430 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"eye_D", 		421},
+#line 143 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"imag_C", 		134},
+#line 310 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_V_C", 		301},
+#line 145 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"imag_M", 		136},
+      {""}, {""},
+#line 345 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"prod_C", 		336},
+#line 404 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytos_M_C", 		395},
+#line 408 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytos_MV_C", 		399},
+#line 307 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_C_C", 		298},
+      {""},
+#line 439 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sinc_D", 		430},
+#line 413 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztos_M_V", 		404},
+#line 130 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_C_D", 		121},
+#line 132 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_V_D", 		123},
+#line 389 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoy_M_V", 		380},
+#line 501 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"range_D_D", 		492},
+#line 441 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sinc_V", 		432},
+#line 128 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_D_D", 		119},
+#line 135 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_C_V", 		126},
+#line 136 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_V_V", 		127},
+      {""}, {""}, {""},
+#line 133 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_D_V", 		124},
+      {""}, {""}, {""}, {""},
+#line 285 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_D_D", 		276},
+      {""},
+#line 440 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sinc_C", 		431},
+#line 291 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_V_D", 		282},
+#line 129 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_C_C", 		120},
+#line 134 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_V_C", 		125},
+      {""},
+#line 370 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_V", 		361},
+#line 411 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztos_M_D", 		402},
+#line 131 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"hypot_D_C", 		122},
+#line 288 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ztor_C_D", 		279},
+#line 387 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoy_M_D", 		378},
+      {""}, {""},
+#line 607 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"vt_V", 		598},
+#line 605 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"vt_D", 		596},
+      {""}, {""},
+#line 371 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_V_D", 		362},
+      {""},
+#line 606 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"vt_C", 		597},
+#line 373 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_V_V", 		364},
+      {""},
+#line 542 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"smooth_C_D", 		533},
+#line 704 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"||_B_B", 		695},
+      {""},
+#line 705 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"&&_B_B", 		696},
+#line 429 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"det_MV", 		420},
+#line 372 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_V_C", 		363},
+      {""}, {""},
+#line 428 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"det_M", 		419},
+#line 362 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_D", 		353},
+#line 341 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sum_D", 		332},
+      {""},
+#line 216 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcsin_C", 		207},
+      {""}, {""}, {""},
+#line 343 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sum_V", 		334},
+      {""}, {""}, {""}, {""}, {""}, {""},
+#line 363 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_D_D", 		354},
+      {""}, {""},
+#line 365 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_D_V", 		356},
+      {""},
+#line 505 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ceil_D", 		496},
+      {""},
+#line 342 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sum_C", 		333},
+      {""},
+#line 547 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rms_D", 		538},
+#line 364 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stos_M_D_C", 		355},
+#line 507 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ceil_V", 		498},
+#line 488 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"fft_V", 		479},
+      {""}, {""},
+#line 549 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rms_V", 		540},
+      {""}, {""},
+#line 520 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erf_D", 		511},
+      {""}, {""},
+#line 191 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dB_V", 		182},
+#line 189 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dB_D", 		180},
+      {""},
+#line 522 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erf_V", 		513},
+#line 506 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ceil_C", 		497},
+      {""},
+#line 190 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dB_C", 		181},
+      {""},
+#line 548 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rms_C", 		539},
+#line 137 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"real_D", 		128},
+      {""}, {""}, {""},
+#line 270 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcoth_C", 		261},
+      {""},
+#line 139 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"real_V", 		130},
+#line 258 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcosh_C", 		249},
+#line 521 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erf_C", 		512},
+#line 105 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_D_D", 		96},
+      {""}, {""},
+#line 109 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_V_D", 		100},
+      {""}, {""},
+#line 110 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_D_V", 		101},
+#line 141 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"real_MV", 		132},
+#line 709 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"srandom_D", 		700},
+#line 113 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_V_V", 		104},
+#line 107 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_C_D", 		98},
+#line 138 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"real_C", 		129},
+#line 312 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_D_D", 		303},
+#line 140 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"real_M", 		131},
+#line 405 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytos_M_V", 		396},
+#line 318 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_V_D", 		309},
+#line 112 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_C_V", 		103},
+      {""},
+#line 490 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dft_V", 		481},
+      {""},
+#line 108 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_D_C", 		99},
+      {""},
+#line 315 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoy_C_D", 		306},
+#line 111 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_V_C", 		102},
+      {""}, {""}, {""},
+#line 228 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arctan_C", 		219},
+      {""}, {""},
+#line 106 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"%_C_C", 		97},
+#line 303 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_D_D", 		294},
+#line 486 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"interpolate_V_V_D", 	477},
+#line 487 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"interpolate_V_V", 	478},
+#line 309 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_V_D", 		300},
+      {""},
+#line 427 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"transpose_MV", 	418},
+      {""},
+#line 147 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"abs_D", 		138},
+#line 403 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytos_M_D", 		394},
+      {""},
+#line 306 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytor_C_D", 		297},
+      {""},
+#line 426 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"transpose_M", 		417},
+#line 149 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"abs_V", 		140},
+      {""},
+#line 244 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosec_V", 		235},
+#line 242 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosec_D", 		233},
+      {""}, {""}, {""}, {""},
+#line 243 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosec_C", 		234},
+      {""}, {""}, {""},
+#line 151 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"abs_MV", 		142},
+      {""},
+#line 148 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"abs_C", 		139},
+#line 489 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ifft_V", 		480},
+#line 150 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"abs_M", 		141},
+#line 436 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sign_D", 		427},
+      {""},
+#line 688 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_C_D", 		679},
+#line 691 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_V_D", 		682},
+      {""},
+#line 543 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"smooth_V_D", 		534},
+#line 438 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sign_V", 		429},
+#line 685 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_D_D", 		676},
+#line 690 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_C_V", 		681},
+#line 693 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_V_V", 		684},
+#line 217 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcsin_V", 		208},
+      {""}, {""},
+#line 687 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_D_V", 		678},
+      {""}, {""},
+#line 502 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"range_CHR_D", 		493},
+      {""}, {""}, {""},
+#line 437 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sign_C", 		428},
+#line 240 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcsec_C", 		231},
+#line 689 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_C_C", 		680},
+#line 692 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_V_C", 		683},
+      {""},
+#line 279 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosech_C", 		270},
+      {""},
+#line 686 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_D_C", 		677},
+#line 205 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ln_V", 		196},
+#line 203 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ln_D", 		194},
+      {""}, {""}, {""},
+#line 541 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"smooth_D_D", 		532},
+#line 204 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ln_C", 		195},
+#line 215 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcsin_D", 		206},
+#line 519 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"round_V", 		510},
+#line 517 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"round_D", 		508},
+      {""}, {""}, {""}, {""},
+#line 518 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"round_C", 		509},
+#line 491 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"idft_V", 		482},
+      {""}, {""}, {""}, {""}, {""},
+#line 708 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"random", 		699},
+#line 180 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"unwrap_V", 		171},
+#line 276 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arsech_C", 		267},
+      {""}, {""}, {""},
+#line 271 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcoth_V", 		262},
+      {""}, {""},
+#line 259 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcosh_V", 		250},
+#line 234 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccot_C", 		225},
+#line 712 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"assert_B", 		703},
+#line 181 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"unwrap_V_D", 		172},
+#line 222 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccos_C", 		213},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""},
+#line 182 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"unwrap_V_D_D", 	173},
+      {""}, {""},
+#line 321 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoswr_C", 		312},
+      {""},
+#line 269 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcoth_D", 		260},
+      {""}, {""},
+#line 257 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcosh_D", 		248},
+      {""}, {""}, {""},
+#line 229 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arctan_V", 		220},
+#line 714 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"assert_V", 		705},
+#line 175 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arg_D", 		166},
+      {""}, {""}, {""}, {""}, {""},
+#line 177 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arg_V", 		168},
+#line 523 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfc_D", 		514},
+      {""},
+#line 581 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arctan_V_D", 		572},
+#line 152 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"mag_D", 		143},
+      {""},
+#line 582 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arctan_V_V", 		573},
+#line 525 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfc_V", 		516},
+      {""}, {""},
+#line 154 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"mag_V", 		145},
+      {""},
+#line 179 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arg_MV", 		170},
+      {""},
+#line 176 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arg_C", 		167},
+      {""},
+#line 178 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arg_M", 		169},
+#line 227 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arctan_D", 		218},
+#line 713 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"assert_D", 		704},
+      {""},
+#line 336 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"min_V_R", 		327},
+#line 524 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfc_C", 		515},
+#line 156 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"mag_MV", 		147},
+      {""},
+#line 153 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"mag_C", 		144},
+      {""},
+#line 155 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"mag_M", 		146},
+      {""}, {""}, {""}, {""},
+#line 579 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arctan_D_D", 		570},
+      {""}, {""},
+#line 580 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arctan_D_V", 		571},
+      {""}, {""}, {""},
+#line 197 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"exp_D", 		188},
+      {""}, {""}, {""}, {""}, {""},
+#line 199 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"exp_V", 		190},
+      {""}, {""},
+#line 241 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcsec_V", 		232},
+      {""}, {""}, {""},
+#line 280 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosech_V", 		271},
+#line 264 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"artanh_C", 		255},
+#line 554 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stddev_C", 		545},
+#line 172 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"angle_V", 		163},
+#line 170 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"angle_D", 		161},
+      {""}, {""},
+#line 198 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"exp_C", 		189},
+      {""},
+#line 171 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"angle_C", 		162},
+      {""},
+#line 355 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"length_MV", 		346},
+      {""}, {""}, {""},
+#line 354 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"length_M", 		345},
+      {""}, {""},
+#line 352 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"length_C", 		343},
+      {""}, {""},
+#line 239 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcsec_D", 		230},
+      {""}, {""}, {""},
+#line 278 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cosech_D", 		269},
+#line 277 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arsech_V", 		268},
+#line 347 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"avg_D", 		338},
+      {""}, {""}, {""}, {""}, {""},
+#line 349 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"avg_V", 		340},
+#line 235 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccot_V", 		226},
+#line 482 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"PlotVs_MV_V", 		473},
+      {""},
+#line 223 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccos_V", 		214},
+#line 483 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"PlotVs_MV_V_V", 	474},
+      {""},
+#line 484 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"PlotVs_MV_V_V_V", 	475},
+      {""},
+#line 485 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"PlotVs_MV_V_V_V_V", 	476},
+      {""}, {""}, {""}, {""},
+#line 348 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"avg_C", 		339},
+#line 588 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"w2dbm_V", 		579},
+#line 586 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"w2dbm_D", 		577},
+      {""},
+#line 275 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arsech_D", 		266},
+      {""},
+#line 322 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoswr_V", 		313},
+#line 587 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"w2dbm_C", 		578},
+      {""},
+#line 445 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"Mu_MV", 		436},
+      {""},
+#line 168 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"phase_M", 		159},
+#line 233 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccot_D", 		224},
+#line 444 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"Mu_M", 		435},
+      {""},
+#line 221 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccos_D", 		212},
+#line 503 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"range_D_CHR", 		494},
+#line 508 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"fix_D", 		499},
+      {""}, {""}, {""},
+#line 325 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"max_D", 		316},
+      {""},
+#line 510 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"fix_V", 		501},
+      {""}, {""},
+#line 245 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccosec_D", 		236},
+#line 327 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"max_V", 		318},
+      {""},
+#line 247 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccosec_V", 		238},
+      {""},
+#line 320 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoswr_D", 		311},
+      {""}, {""},
+#line 533 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumsum_C", 		524},
+#line 706 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"==_B_B", 		697},
+#line 246 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arccosec_C", 		237},
+#line 509 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"fix_C", 		500},
+#line 529 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfcinv_D", 		520},
+      {""},
+#line 329 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"max_D_D", 		320},
+#line 326 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"max_C", 		317},
+      {""}, {""},
+#line 531 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfcinv_V", 		522},
+#line 331 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"max_D_C", 		322},
+      {""},
+#line 511 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"step_D", 		502},
+#line 434 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"signum_C", 		425},
+      {""},
+#line 330 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"max_C_D", 		321},
+      {""}, {""},
+#line 513 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"step_V", 		504},
+      {""},
+#line 332 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"max_C_C", 		323},
+#line 425 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"inverse_MV", 		416},
+      {""},
+#line 530 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfcinv_C", 		521},
+      {""}, {""}, {""},
+#line 593 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_D", 		584},
+#line 424 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"inverse_M", 		415},
+      {""}, {""}, {""},
+#line 512 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"step_C", 		503},
+#line 597 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_V", 		588},
+      {""}, {""}, {""}, {""}, {""}, {""},
+#line 265 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"artanh_V", 		256},
+#line 555 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stddev_V", 		546},
+      {""}, {""}, {""}, {""},
+#line 594 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_D_D", 		585},
+#line 595 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_C", 		586},
+      {""},
+#line 598 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_V_D", 		589},
+      {""},
+#line 599 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_D_C", 		590},
+      {""}, {""},
+#line 601 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_V_C", 		592},
+      {""},
+#line 596 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_C_D", 		587},
+#line 353 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"length_V", 		344},
+      {""}, {""}, {""},
+#line 600 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm_C_C", 		591},
+#line 516 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"floor_V", 		507},
+#line 514 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"floor_D", 		505},
+#line 157 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"conj_D", 		148},
+#line 263 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"artanh_D", 		254},
+#line 553 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stddev_D", 		544},
+#line 565 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sqr_D", 		556},
+#line 515 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"floor_C", 		506},
+      {""},
+#line 159 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"conj_V", 		150},
+      {""}, {""},
+#line 567 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sqr_V", 		558},
+      {""}, {""}, {""}, {""}, {""},
+#line 710 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"vector", 		701},
+#line 161 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"conj_MV", 		152},
+      {""},
+#line 351 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"length_D", 		342},
+      {""},
+#line 158 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"conj_C", 		149},
+#line 569 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sqr_MV", 		560},
+#line 160 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"conj_M", 		151},
+#line 566 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sqr_C", 		557},
+      {""},
+#line 568 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sqr_M", 		559},
+#line 478 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"PlotVs_V_V", 		469},
+      {""}, {""}, {""},
+#line 358 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"array_V_D", 		349},
+      {""},
+#line 359 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"array_V_D_D", 		350},
+      {""}, {""},
+#line 40 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_D", 		31},
+      {""}, {""},
+#line 169 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"phase_MV", 		160},
+      {""},
+#line 479 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"PlotVs_V_V_V", 	470},
+#line 42 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_V", 		33},
+      {""},
+#line 45 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_D_D", 		36},
+      {""}, {""},
+#line 49 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_V_D", 		40},
+      {""},
+#line 480 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"PlotVs_V_V_V_V", 	471},
+#line 50 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_D_V", 		41},
+#line 481 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"PlotVs_V_V_V_V_V", 	472},
+#line 44 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_MV", 		35},
+#line 53 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_V_V", 		44},
+#line 47 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_C_D", 		38},
+#line 55 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_M_D", 		46},
+#line 41 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_C", 		32},
+#line 534 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumsum_V", 		525},
+#line 43 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_M", 		34},
+      {""},
+#line 52 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_C_V", 		43},
+      {""},
+#line 63 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_D_MV", 		54},
+#line 62 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_MV_D", 		53},
+#line 48 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_D_C", 		39},
+#line 67 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_V_MV", 		58},
+#line 56 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_D_M", 		47},
+#line 51 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_V_C", 		42},
+      {""},
+#line 66 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_MV_V", 		57},
+#line 504 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"range_CHR_CHR", 	495},
+#line 435 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"signum_V", 		426},
+#line 65 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_C_MV", 		56},
+#line 61 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_M_MV", 		52},
+#line 46 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_C_C", 		37},
+#line 57 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_M_C", 		48},
+#line 58 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_C_M", 		49},
+#line 54 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_M_M", 		45},
+      {""},
+#line 59 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_MV_MV", 		50},
+#line 193 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dB_MV", 		184},
+#line 499 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"yvalue_V_D", 		490},
+#line 532 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumsum_D", 		523},
+#line 64 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_MV_C", 		55},
+#line 192 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dB_M", 		183},
+#line 60 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"-_MV_M", 		51},
+#line 208 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"log10_V", 		199},
+#line 206 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"log10_D", 		197},
+      {""}, {""}, {""},
+#line 500 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"yvalue_V_C", 		491},
+#line 207 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"log10_C", 		198},
+#line 697 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_C_D", 		688},
+#line 700 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_V_D", 		691},
+      {""},
+#line 433 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"signum_D", 		424},
+      {""},
+#line 694 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_D_D", 		685},
+#line 699 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_C_V", 		690},
+#line 702 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_V_V", 		693},
+      {""}, {""},
+#line 494 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"receiver_V_V", 	485},
+#line 696 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_D_V", 		687},
+      {""}, {""},
+#line 443 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"Rollet_MV", 		434},
+#line 495 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"receiver_V_V_D", 	486},
+#line 252 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arsinh_C", 		243},
+#line 194 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sqrt_D", 		185},
+#line 442 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"Rollet_M", 		433},
+      {""},
+#line 698 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_C_C", 		689},
+#line 701 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_V_C", 		692},
+      {""},
+#line 196 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sqrt_V", 		187},
+#line 9 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_D", 		0},
+#line 695 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_D_C", 		686},
+#line 703 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!_B", 		694},
+#line 717 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"bugon_V", 		708},
+#line 716 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"bugon_D", 		707},
+      {""},
+#line 11 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_V", 		2},
+      {""},
+#line 14 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_D_D", 		5},
+      {""}, {""},
+#line 18 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_V_D", 		9},
+#line 323 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"diff_V_V", 		314},
+#line 195 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"sqrt_C", 		186},
+#line 19 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_D_V", 		10},
+      {""},
+#line 13 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_MV", 		4},
+#line 22 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_V_V", 		13},
+#line 16 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_C_D", 		7},
+#line 24 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_M_D", 		15},
+#line 10 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_C", 		1},
+      {""},
+#line 12 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_M", 		3},
+#line 324 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"diff_V_V_D", 		315},
+#line 21 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_C_V", 		12},
+      {""},
+#line 35 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_D_MV", 		26},
+#line 34 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_MV_D", 		25},
+#line 17 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_D_C", 		8},
+#line 39 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_V_MV", 		30},
+#line 25 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_D_M", 		16},
+#line 20 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_V_C", 		11},
+      {""},
+#line 38 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_MV_V", 		29},
+      {""}, {""},
+#line 37 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_C_MV", 		28},
+#line 33 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_M_MV", 		24},
+#line 15 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_C_C", 		6},
+#line 26 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_M_C", 		17},
+#line 27 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_C_M", 		18},
+#line 23 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_M_M", 		14},
+      {""},
+#line 31 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_MV_MV", 		22},
+      {""}, {""}, {""},
+#line 36 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_MV_C", 		27},
+      {""},
+#line 32 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_MV_M", 		23},
+#line 646 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_D_C", 		637},
+#line 449 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabFactor_MV", 	440},
+#line 562 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"bessely_D_D", 		553},
+#line 648 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_V_C", 		639},
+      {""}, {""},
+#line 621 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_D_M", 		612},
+#line 448 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabFactor_M", 	439},
+#line 564 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"bessely_D_V", 		555},
+#line 614 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_D_C", 		605},
+#line 647 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_C_C", 		638},
+      {""},
+#line 632 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_V_C", 		623},
+      {""}, {""}, {""},
+#line 622 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_C_M", 		613},
+#line 619 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_M_M", 		610},
+      {""},
+#line 618 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_C_C", 		609},
+#line 625 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_M_C", 		616},
+      {""},
+#line 563 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"bessely_D_C", 		554},
+      {""},
+#line 572 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_C_D", 		563},
+#line 576 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_V_D", 		567},
+      {""},
+#line 399 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoz_MV_D", 		390},
+#line 398 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoz_MV", 		389},
+#line 570 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_D_D", 		561},
+#line 575 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_C_V", 		566},
+#line 578 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_V_V", 		569},
+      {""},
+#line 401 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoz_MV_V", 		392},
+#line 394 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoz_M", 		385},
+#line 574 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_D_V", 		565},
+      {""}, {""}, {""}, {""}, {""},
+#line 432 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"adjoint_MV", 		423},
+      {""}, {""},
+#line 573 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_C_C", 		564},
+#line 577 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_V_C", 		568},
+#line 396 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoz_M_C", 		387},
+#line 400 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoz_MV_C", 		391},
+#line 431 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"adjoint_M", 		422},
+#line 571 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"polar_D_C", 		562},
+#line 68 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_D_D", 		59},
+      {""}, {""},
+#line 72 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_V_D", 		63},
+#line 361 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"array_STR_D", 		352},
+      {""},
+#line 73 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_D_V", 		64},
+      {""},
+#line 496 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"fftshift_V", 		487},
+#line 76 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_V_V", 		67},
+#line 70 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_C_D", 		61},
+#line 80 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_M_D", 		71},
+      {""},
+#line 253 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arsinh_V", 		244},
+      {""},
+#line 350 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"avg_V_R", 		341},
+#line 75 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_C_V", 		66},
+#line 715 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"bugon_B", 		706},
+#line 88 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_D_MV", 		79},
+#line 87 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_MV_D", 		78},
+#line 71 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_D_C", 		62},
+#line 90 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_V_MV", 		81},
+#line 81 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_D_M", 		72},
+#line 74 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_V_C", 		65},
+      {""},
+#line 89 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_MV_V", 		80},
+      {""}, {""},
+#line 86 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_C_MV", 		77},
+#line 84 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_M_MV", 		75},
+#line 69 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_C_C", 		60},
+#line 78 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_M_C", 		69},
+#line 79 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_C_M", 		70},
+#line 77 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_M_M", 		68},
+      {""},
+#line 82 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_MV_MV", 		73},
+      {""}, {""},
+#line 251 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arsinh_D", 		242},
+#line 85 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_MV_C", 		76},
+      {""},
+#line 83 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"*_MV_M", 		74},
+      {""},
+#line 638 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_D_B", 		629},
+      {""}, {""},
+#line 640 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_V_B", 		631},
+      {""}, {""}, {""}, {""}, {""},
+#line 612 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_D_B", 		603},
+#line 639 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_C_B", 		630},
+      {""},
+#line 630 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_V_B", 		621},
+#line 328 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"max_V_R", 		319},
+      {""},
+#line 645 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_B_C", 		636},
+#line 293 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_D", 		284},
+      {""}, {""},
+#line 617 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_C_B", 		608},
+#line 623 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_M_B", 		614},
+#line 620 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_B_M", 		611},
+#line 299 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_V", 		290},
+      {""},
+#line 615 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_B_C", 		606},
+      {""}, {""},
+#line 419 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytoz_MV", 		410},
+#line 635 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_D_V", 		626},
+      {""}, {""},
+#line 633 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_V_V", 		624},
+      {""},
+#line 418 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"ytoz_M", 		409},
+      {""}, {""},
+#line 296 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_C", 		287},
+#line 628 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_D_V", 		619},
+#line 636 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_C_V", 		627},
+#line 295 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_D_C", 		286},
+#line 626 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_V_V", 		617},
+#line 452 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"linspace_D_D_D", 	443},
+#line 301 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_V_C", 		292},
+      {""}, {""}, {""}, {""},
+#line 629 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_C_V", 		620},
+      {""},
+#line 298 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_C_C", 		289},
+      {""}, {""},
+#line 173 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"angle_M", 		164},
+#line 642 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_D_D", 		633},
+      {""}, {""},
+#line 644 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_V_D", 		635},
+      {""}, {""},
+#line 707 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"!=_B_B", 		698},
+      {""}, {""},
+#line 611 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_D_D", 		602},
+#line 643 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_C_D", 		634},
+      {""},
+#line 631 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_V_D", 		622},
+      {""}, {""},
+#line 545 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"groupdelay_V", 	536},
+      {""},
+#line 544 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"groupdelay_MV", 	535},
+#line 546 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"groupdelay_MV_D_D", 	537},
+#line 616 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_C_D", 		607},
+#line 624 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_M_D", 		615},
+#line 397 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoz_M_V", 		388},
+      {""}, {""}, {""}, {""}, {""},
+#line 676 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_D_D", 		667},
+#line 538 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumprod_D", 		529},
+      {""},
+#line 682 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_V_D", 		673},
+      {""}, {""},
+#line 678 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_D_V", 		669},
+#line 540 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumprod_V", 		531},
+      {""},
+#line 684 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_V_V", 		675},
+#line 679 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_C_D", 		670},
+      {""}, {""}, {""}, {""}, {""},
+#line 681 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_C_V", 		672},
+      {""}, {""},
+#line 395 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"stoz_M_D", 		386},
+#line 677 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_D_C", 		668},
+#line 539 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumprod_C", 		530},
+      {""},
+#line 683 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_V_C", 		674},
+      {""}, {""}, {""}, {""},
+#line 637 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_B_B", 		628},
+      {""},
+#line 680 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">_C_C", 		671},
+      {""},
+#line 667 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_D_D", 		658},
+      {""}, {""},
+#line 673 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_V_D", 		664},
+      {""},
+#line 610 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_B_B", 		601},
+#line 669 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_D_V", 		660},
+      {""}, {""},
+#line 675 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_V_V", 		666},
+#line 670 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_C_D", 		661},
+      {""},
+#line 281 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcosech_D", 		272},
+      {""}, {""},
+#line 283 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcosech_V", 		274},
+#line 672 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_C_V", 		663},
+      {""},
+#line 609 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"kbd_D", 		600},
+      {""},
+#line 668 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_D_C", 		659},
+      {""},
+#line 282 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"arcosech_C", 		273},
+#line 674 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_V_C", 		665},
+#line 634 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_B_V", 		625},
+      {""}, {""}, {""}, {""}, {""},
+#line 671 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<_C_C", 		662},
+      {""}, {""},
+#line 627 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_B_V", 		618},
+      {""}, {""}, {""},
+#line 608 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"kbd_D_D", 		599},
+      {""}, {""}, {""}, {""},
+#line 711 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"matrix", 		702},
+#line 497 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"xvalue_V_D", 		488},
+      {""},
+#line 493 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"Freq2Time_V_V", 	484},
+      {""}, {""},
+#line 527 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfinv_C", 		518},
+#line 641 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_V_B_D", 		632},
+      {""}, {""}, {""},
+#line 498 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"xvalue_V_C", 		489},
+      {""}, {""}, {""}, {""},
+#line 613 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"?:_B_B_D", 		604},
+#line 114 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_D_D", 		105},
+      {""}, {""},
+#line 118 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_V_D", 		109},
+      {""}, {""},
+#line 119 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_D_V", 		110},
+#line 174 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"angle_MV", 		165},
+      {""},
+#line 122 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_V_V", 		113},
+#line 116 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_C_D", 		107},
+#line 123 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_M_D", 		114},
+      {""},
+#line 603 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"runavg_C_D", 		594},
+#line 294 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_D_D", 		285},
+      {""},
+#line 121 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_C_V", 		112},
+#line 300 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_V_D", 		291},
+      {""},
+#line 125 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_MV_D", 		116},
+#line 117 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_D_C", 		108},
+      {""},
+#line 423 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"twoport_MV_CHR_CHR", 	414},
+#line 120 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_V_C", 		111},
+#line 297 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rtoz_C_D", 		288},
+#line 127 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_MV_V", 		118},
+      {""}, {""}, {""}, {""},
+#line 115 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_C_C", 		106},
+#line 124 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_M_C", 		115},
+      {""}, {""},
+#line 91 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_D_D", 		82},
+#line 201 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"limexp_C", 		192},
+      {""},
+#line 95 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_V_D", 		86},
+      {""},
+#line 126 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"^_MV_C", 		117},
+#line 96 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_D_V", 		87},
+      {""}, {""},
+#line 99 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_V_V", 		90},
+#line 93 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_C_D", 		84},
+#line 101 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_M_D", 		92},
+      {""}, {""},
+#line 360 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"array_M_D_D", 		351},
+#line 186 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rad2deg_D", 		177},
+#line 98 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_C_V", 		89},
+      {""}, {""},
+#line 103 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_MV_D", 		94},
+#line 94 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_D_C", 		85},
+#line 188 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rad2deg_V", 		179},
+      {""},
+#line 97 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_V_C", 		88},
+      {""},
+#line 104 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_MV_V", 		95},
+      {""}, {""}, {""}, {""},
+#line 92 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_C_C", 		83},
+#line 100 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_M_C", 		91},
+      {""}, {""}, {""},
+#line 187 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"rad2deg_C", 		178},
+      {""}, {""}, {""},
+#line 102 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"/_MV_C", 		93},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""},
+#line 589 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"integrate_D_D", 	580},
+      {""}, {""},
+#line 591 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"integrate_V_D", 	582},
+      {""}, {""},
+#line 661 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_C_D", 		652},
+#line 664 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_V_D", 		655},
+#line 592 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"integrate_V_C", 	583},
+      {""}, {""},
+#line 658 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_D_D", 		649},
+#line 663 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_C_V", 		654},
+#line 666 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_V_V", 		657},
+      {""},
+#line 590 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"integrate_C_C", 	581},
+      {""},
+#line 660 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_D_V", 		651},
+#line 461 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabCircleL_MV_D", 	452},
+#line 462 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabCircleL_MV", 	453},
+      {""},
+#line 460 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabCircleL_MV_V", 	451},
+      {""}, {""}, {""},
+#line 528 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfinv_V", 		519},
+#line 662 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_C_C", 		653},
+#line 665 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_V_C", 		656},
+      {""},
+#line 536 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumavg_C", 		527},
+      {""},
+#line 659 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {">=_D_C", 		650},
+      {""}, {""}, {""}, {""}, {""}, {""},
+#line 652 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_C_D", 		643},
+#line 655 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_V_D", 		646},
+      {""}, {""}, {""},
+#line 649 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_D_D", 		640},
+#line 654 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_C_V", 		645},
+#line 657 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_V_V", 		648},
+      {""}, {""}, {""},
+#line 651 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_D_V", 		642},
+#line 526 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"erfinv_D", 		517},
+      {""}, {""}, {""}, {""}, {""},
+#line 604 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"runavg_V_D", 		595},
+      {""},
+#line 653 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_C_C", 		644},
+#line 656 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_V_C", 		647},
+      {""}, {""}, {""},
+#line 650 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"<=_D_C", 		641},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""},
+#line 202 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"limexp_V", 		193},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""},
+#line 458 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"NoiseCircle_V_V_V_V_D", 449},
+#line 459 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"NoiseCircle_V_V_V_V", 	450},
+#line 456 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"NoiseCircle_V_V_V_D", 	447},
+#line 457 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"NoiseCircle_V_V_V_V_V", 448},
+#line 455 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"NoiseCircle_V_V_V_D_D", 446},
+#line 602 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"runavg_D_D", 		593},
+      {""},
+#line 454 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"NoiseCircle_V_V_V_D_V", 445},
+#line 422 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"twoport_M_CHR_CHR", 	413},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+#line 200 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"limexp_D", 		191},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""},
+#line 357 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"array_MV_D", 		348},
+      {""}, {""},
+#line 470 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GaCircle_MV_V_D", 	461},
+#line 471 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GaCircle_MV_V", 	462},
+#line 468 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GaCircle_MV_D", 	459},
+#line 469 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GaCircle_MV_V_V", 	460},
+#line 467 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GaCircle_MV_D_D", 	458},
+      {""}, {""},
+#line 466 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GaCircle_MV_D_V", 	457},
+      {""},
+#line 453 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"logspace_D_D_D", 	444},
+      {""},
+#line 356 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"array_MV_D_D", 	347},
+#line 476 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GpCircle_MV_V_D", 	467},
+#line 477 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GpCircle_MV_V", 	468},
+#line 474 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GpCircle_MV_D", 	465},
+#line 475 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GpCircle_MV_V_V", 	466},
+#line 473 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GpCircle_MV_D_D", 	464},
+      {""}, {""},
+#line 472 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"GpCircle_MV_D_V", 	463},
+      {""}, {""},
+#line 183 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"deg2rad_D", 		174},
+      {""}, {""}, {""}, {""}, {""},
+#line 185 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"deg2rad_V", 		176},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+#line 492 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"Time2Freq_V_V", 	483},
+      {""}, {""},
+#line 537 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumavg_V", 		528},
+      {""},
+#line 184 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"deg2rad_C", 		175},
+      {""}, {""},
+#line 451 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabMeasure_MV", 	442},
+      {""}, {""}, {""},
+#line 209 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"log2_D", 		200},
+      {""}, {""},
+#line 450 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabMeasure_M", 	441},
+#line 464 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabCircleS_MV_D", 	455},
+#line 465 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabCircleS_MV", 	456},
+#line 211 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"log2_V", 		202},
+#line 463 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"StabCircleS_MV_V", 	454},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+#line 535 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"cumavg_D", 		526},
+#line 29 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_CHR_STR", 		20},
+      {""}, {""},
+#line 210 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"log2_C", 		201},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""},
+#line 585 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm2w_V", 		576},
+#line 583 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm2w_D", 		574},
+#line 559 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"besselj_D_D", 		550},
+      {""}, {""}, {""},
+#line 584 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"dbm2w_C", 		575},
+      {""},
+#line 561 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"besselj_D_V", 		552},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""},
+#line 560 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"besselj_D_C", 		551},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+#line 550 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"variance_D", 		541},
+      {""}, {""},
+#line 552 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"variance_V", 		543},
+#line 556 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"besseli0_D", 		547},
+      {""}, {""},
+#line 558 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"besseli0_V", 		549},
+      {""}, {""},
+#line 551 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"variance_C", 		542},
+      {""}, {""}, {""},
+#line 557 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"besseli0_C", 		548},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+#line 30 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_STR_CHR", 		21},
+      {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""}, {""},
+      {""},
+#line 28 "/home/angel/Programs/qucs_s/builddir/qucsator_rf/src/gperfapphash.gph"
+      {"+_STR_STR", 		19}
+    };
+#if (defined __GNUC__ && __GNUC__ + (__GNUC_MINOR__ >= 6) > 4) || (defined __clang__ && __clang_major__ >= 3)
+#pragma GCC diagnostic pop
+#endif
+
+  if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)
+    {
+      unsigned int key = hash (str, len);
+
+      if (key <= MAX_HASH_VALUE)
+        {
+          const char *s = applist[key].key;
+
+          if (*str == *s && !strcmp (str + 1, s + 1))
+            return &applist[key];
+        }
+    }
+  return static_cast<struct appindex *> (0);
+}

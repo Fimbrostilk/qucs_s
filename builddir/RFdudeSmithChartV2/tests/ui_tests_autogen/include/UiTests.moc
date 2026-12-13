@@ -1,0 +1,248 @@
+/****************************************************************************
+** Meta object code from reading C++ file 'UiTests.cpp'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.12.1)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file 'UiTests.cpp' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.12.1. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN7UiTestsE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto UiTests::qt_create_metaobjectdata<qt_meta_tag_ZN7UiTestsE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "UiTests",
+        "updateActionAndVersion",
+        "",
+        "applicationIconResource",
+        "aboutCreditsAndReferences",
+        "touchstoneImportAndCombinedPng",
+        "touchstoneErrorsAndUndo",
+        "touchstoneSingleFrequency",
+        "frequencyResponseControlsAndMarker",
+        "frequencyResponseErrorsAndEmpty",
+        "newElementEditors",
+        "schematicReportLayout_data",
+        "schematicReportLayout",
+        "schematicTopologies",
+        "schematicSelectionAndEditing",
+        "schematicEmptyAndLongNetworks",
+        "synthesisWizards_data",
+        "synthesisWizards",
+        "synthesisInvalidPreview",
+        "exportLtspiceFromMenu",
+        "acceptComponentWithKeyboard_data",
+        "componentConnectionIsKeyboardReachable",
+        "acceptComponentWithKeyboard",
+        "componentKeyboardContract_data",
+        "componentKeyboardContract",
+        "componentInvalidKeyboardEdit",
+        "componentTabCycle",
+        "openExamples",
+        "exportNetworkImage",
+        "addTuneSelectDeleteUndo",
+        "componentClipboardAndInsertion",
+        "componentShortcutContract",
+        "saveLoadAndSelection",
+        "wheelAndChartSelection",
+        "setupAndPresets",
+        "failedIoPreservesNetwork",
+        "cancelEditorAndClose",
+        "renderChart"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Slot 'updateActionAndVersion'
+        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'applicationIconResource'
+        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'aboutCreditsAndReferences'
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'touchstoneImportAndCombinedPng'
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'touchstoneErrorsAndUndo'
+        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'touchstoneSingleFrequency'
+        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'frequencyResponseControlsAndMarker'
+        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'frequencyResponseErrorsAndEmpty'
+        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'newElementEditors'
+        QtMocHelpers::SlotData<void()>(10, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'schematicReportLayout_data'
+        QtMocHelpers::SlotData<void()>(11, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'schematicReportLayout'
+        QtMocHelpers::SlotData<void()>(12, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'schematicTopologies'
+        QtMocHelpers::SlotData<void()>(13, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'schematicSelectionAndEditing'
+        QtMocHelpers::SlotData<void()>(14, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'schematicEmptyAndLongNetworks'
+        QtMocHelpers::SlotData<void()>(15, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'synthesisWizards_data'
+        QtMocHelpers::SlotData<void()>(16, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'synthesisWizards'
+        QtMocHelpers::SlotData<void()>(17, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'synthesisInvalidPreview'
+        QtMocHelpers::SlotData<void()>(18, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'exportLtspiceFromMenu'
+        QtMocHelpers::SlotData<void()>(19, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'acceptComponentWithKeyboard_data'
+        QtMocHelpers::SlotData<void()>(20, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'componentConnectionIsKeyboardReachable'
+        QtMocHelpers::SlotData<void()>(21, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'acceptComponentWithKeyboard'
+        QtMocHelpers::SlotData<void()>(22, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'componentKeyboardContract_data'
+        QtMocHelpers::SlotData<void()>(23, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'componentKeyboardContract'
+        QtMocHelpers::SlotData<void()>(24, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'componentInvalidKeyboardEdit'
+        QtMocHelpers::SlotData<void()>(25, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'componentTabCycle'
+        QtMocHelpers::SlotData<void()>(26, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'openExamples'
+        QtMocHelpers::SlotData<void()>(27, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'exportNetworkImage'
+        QtMocHelpers::SlotData<void()>(28, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'addTuneSelectDeleteUndo'
+        QtMocHelpers::SlotData<void()>(29, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'componentClipboardAndInsertion'
+        QtMocHelpers::SlotData<void()>(30, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'componentShortcutContract'
+        QtMocHelpers::SlotData<void()>(31, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'saveLoadAndSelection'
+        QtMocHelpers::SlotData<void()>(32, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'wheelAndChartSelection'
+        QtMocHelpers::SlotData<void()>(33, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'setupAndPresets'
+        QtMocHelpers::SlotData<void()>(34, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'failedIoPreservesNetwork'
+        QtMocHelpers::SlotData<void()>(35, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'cancelEditorAndClose'
+        QtMocHelpers::SlotData<void()>(36, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'renderChart'
+        QtMocHelpers::SlotData<void()>(37, 2, QMC::AccessPrivate, QMetaType::Void),
+    };
+    QtMocHelpers::UintData qt_properties {
+    };
+    QtMocHelpers::UintData qt_enums {
+    };
+    return QtMocHelpers::metaObjectData<UiTests, qt_meta_tag_ZN7UiTestsE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums);
+}
+Q_CONSTINIT const QMetaObject UiTests::staticMetaObject = { {
+    QMetaObject::SuperData::link<QObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7UiTestsE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7UiTestsE_t>.data,
+    qt_static_metacall,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN7UiTestsE_t>.metaTypes,
+    nullptr
+} };
+
+void UiTests::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
+{
+    auto *_t = static_cast<UiTests *>(_o);
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        switch (_id) {
+        case 0: _t->updateActionAndVersion(); break;
+        case 1: _t->applicationIconResource(); break;
+        case 2: _t->aboutCreditsAndReferences(); break;
+        case 3: _t->touchstoneImportAndCombinedPng(); break;
+        case 4: _t->touchstoneErrorsAndUndo(); break;
+        case 5: _t->touchstoneSingleFrequency(); break;
+        case 6: _t->frequencyResponseControlsAndMarker(); break;
+        case 7: _t->frequencyResponseErrorsAndEmpty(); break;
+        case 8: _t->newElementEditors(); break;
+        case 9: _t->schematicReportLayout_data(); break;
+        case 10: _t->schematicReportLayout(); break;
+        case 11: _t->schematicTopologies(); break;
+        case 12: _t->schematicSelectionAndEditing(); break;
+        case 13: _t->schematicEmptyAndLongNetworks(); break;
+        case 14: _t->synthesisWizards_data(); break;
+        case 15: _t->synthesisWizards(); break;
+        case 16: _t->synthesisInvalidPreview(); break;
+        case 17: _t->exportLtspiceFromMenu(); break;
+        case 18: _t->acceptComponentWithKeyboard_data(); break;
+        case 19: _t->componentConnectionIsKeyboardReachable(); break;
+        case 20: _t->acceptComponentWithKeyboard(); break;
+        case 21: _t->componentKeyboardContract_data(); break;
+        case 22: _t->componentKeyboardContract(); break;
+        case 23: _t->componentInvalidKeyboardEdit(); break;
+        case 24: _t->componentTabCycle(); break;
+        case 25: _t->openExamples(); break;
+        case 26: _t->exportNetworkImage(); break;
+        case 27: _t->addTuneSelectDeleteUndo(); break;
+        case 28: _t->componentClipboardAndInsertion(); break;
+        case 29: _t->componentShortcutContract(); break;
+        case 30: _t->saveLoadAndSelection(); break;
+        case 31: _t->wheelAndChartSelection(); break;
+        case 32: _t->setupAndPresets(); break;
+        case 33: _t->failedIoPreservesNetwork(); break;
+        case 34: _t->cancelEditorAndClose(); break;
+        case 35: _t->renderChart(); break;
+        default: ;
+        }
+    }
+    (void)_a;
+}
+
+const QMetaObject *UiTests::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *UiTests::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7UiTestsE_t>.strings))
+        return static_cast<void*>(this);
+    return QObject::qt_metacast(_clname);
+}
+
+int UiTests::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    _id = QObject::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        if (_id < 36)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 36;
+    }
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 36)
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+        _id -= 36;
+    }
+    return _id;
+}
+QT_WARNING_POP

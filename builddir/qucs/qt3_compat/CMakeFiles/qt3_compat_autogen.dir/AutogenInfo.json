@@ -1,0 +1,122 @@
+{
+	"BUILD_DIR" : "/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/qt3_compat_autogen",
+	"CMAKE_BINARY_DIR" : "/home/angel/Programs/qucs_s/builddir",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/angel/Programs/qucs_s/qucs/qt3_compat",
+	"CMAKE_EXECUTABLE" : "/usr/bin/cmake",
+	"CMAKE_LIST_FILES" : [ "/home/angel/Programs/qucs_s/qucs/qt3_compat/CMakeLists.txt" ],
+	"CMAKE_SOURCE_DIR" : "/home/angel/Programs/qucs_s",
+	"CROSS_CONFIG" : false,
+	"CXX_MODULE_UNITS" : [],
+	"DEP_FILE" : "/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/qt3_compat_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "qt3_compat_autogen/timestamp",
+	"HEADERS" : 
+	[
+		[
+			"/home/angel/Programs/qucs_s/qucs/qt3_compat/q3frame.h",
+			"mU",
+			"",
+			null
+		],
+		[
+			"/home/angel/Programs/qucs_s/qucs/qt3_compat/q3scrollview.h",
+			"mU",
+			"",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/qt3_compat_autogen/include",
+	"MOC_COMPILATION_FILE" : "/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/qt3_compat_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : [ "HAVE_CONFIG_H", "QT_NO_DEBUG_OUTPUT" ],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"/usr/include/qt6/QtCore",
+		"/usr/include/qt6",
+		"/usr/include/qt6/QtWidgets",
+		"/usr/include/qt6/QtGui",
+		"/usr/include/qt6/QtDBus",
+		"/usr/include/qt6/QtSvg",
+		"/usr/include/qt6/QtSvgWidgets",
+		"/usr/include/qt6/QtXml",
+		"/usr/include/qt6/QtPrintSupport",
+		"/home/angel/Programs/qucs_s/builddir/qucs",
+		"/home/angel/Programs/qucs_s/qucs",
+		"/home/angel/Programs/qucs_s/qucs/components",
+		"/home/angel/Programs/qucs_s/qucs/diagrams",
+		"/home/angel/Programs/qucs_s/qucs/dialogs",
+		"/home/angel/Programs/qucs_s/qucs/geometry",
+		"/home/angel/Programs/qucs_s/qucs/paintings",
+		"/home/angel/Programs/qucs_s/qucs/third_party",
+		"/home/angel/Programs/qucs_s/qucs/qt3_compat",
+		"/usr/include/c++/16",
+		"/usr/include/c++/16/x86_64-pc-linux-gnu",
+		"/usr/include/c++/16/backward",
+		"/usr/lib/gcc/x86_64-pc-linux-gnu/16/include",
+		"/usr/local/include",
+		"/usr/include"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT",
+		"Q_ENUM_NS"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"/usr/bin/c++",
+		"-std=c++20",
+		"-w",
+		"-dM",
+		"-E",
+		"/usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/qt3_compat_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : 
+	[
+		"/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/moc_q3frame.cpp",
+		"/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/moc_q3scrollview.cpp",
+		"/home/angel/Programs/qucs_s/qucs/qt3_compat/q3frame.h",
+		"/home/angel/Programs/qucs_s/qucs/qt3_compat/q3scrollview.h"
+	],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 2,
+	"PARSE_CACHE_FILE" : "/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/CMakeFiles/qt3_compat_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "/usr/lib/qt6/moc",
+	"QT_UIC_EXECUTABLE" : "/usr/lib/qt6/uic",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 12,
+	"SETTINGS_FILE" : "/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/CMakeFiles/qt3_compat_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[ "/home/angel/Programs/qucs_s/qucs/qt3_compat/q3frame.cpp", "MU", null ],
+		[
+			"/home/angel/Programs/qucs_s/qucs/qt3_compat/q3scrollview.cpp",
+			"MU",
+			null
+		]
+	],
+	"UIC_OPTIONS" : [],
+	"UIC_SEARCH_PATHS" : [],
+	"UIC_SKIP" : 
+	[
+		"/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/moc_q3frame.cpp",
+		"/home/angel/Programs/qucs_s/builddir/qucs/qt3_compat/moc_q3scrollview.cpp"
+	],
+	"UIC_UI_FILES" : [],
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

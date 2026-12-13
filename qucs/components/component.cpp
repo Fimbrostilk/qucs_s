@@ -212,7 +212,7 @@ void Component::paint(QPainter *p) {
 
     drawSymbol(p);
 
-    p->setPen(QPen(Qt::black, 1));
+    p->setPen(QPen(misc::themeColor(p, Qt::black), 1));
     QRect text_br{tx, ty, 0, 0};
 
     if (showName) {
@@ -227,9 +227,9 @@ void Component::paint(QPainter *p) {
     }
 
     if (isActive == COMP_IS_OPEN)
-        p->setPen(QPen(Qt::red, 0));
+        p->setPen(QPen(misc::themeColor(p, Qt::red), 0));
     else if (isActive & COMP_IS_SHORTEN)
-        p->setPen(QPen(Qt::darkGreen, 0));
+        p->setPen(QPen(misc::themeColor(p, Qt::darkGreen), 0));
 
     if (isActive != COMP_IS_ACTIVE) {
         p->drawRect(x1, y1, x2 - x1 + 1, y2 - y1 + 1);
@@ -251,8 +251,13 @@ void Component::drawSymbol(QPainter* p) {
 
     auto draw_primitive = [&](qucs::DrawingPrimitive* prim, QPainter* p) {
         p->save();
-        p->setPen(correctSimulator ? prim->penHint() : WrongSimulatorPen);
-        p->setBrush(prim->brushHint());
+        QPen pen = correctSimulator ? prim->penHint() : WrongSimulatorPen;
+        pen.setColor(misc::themeColor(p, pen.color()));
+        QBrush brush = prim->brushHint();
+        if (brush.style() != Qt::NoBrush)
+            brush.setColor(misc::themeBrushColor(p, brush.color()));
+        p->setPen(pen);
+        p->setBrush(brush);
         prim->draw(p);
         p->restore();
     };

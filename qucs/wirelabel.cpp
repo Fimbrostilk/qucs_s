@@ -19,6 +19,7 @@
 #include "one_point.h"
 #include "wire.h"
 #include "main.h"
+#include "misc.h"
 
 #include <QMargins>
 #include <QString>
@@ -61,7 +62,7 @@ void WireLabel::paint(QPainter *p) const {
   p->setFont(newFont);
 
   p->setPen(QPen{
-    isHighlighted ? Qt::darkBlue : Qt::black,
+    misc::themeColor(p, isHighlighted ? Qt::darkBlue : Qt::black),
     isHighlighted ? 3.0 : 1.0
   });
 
@@ -71,7 +72,7 @@ void WireLabel::paint(QPainter *p) const {
   bool right = text_br.right() < cx;
   bool bottom = text_br.bottom() < cy;
 
-  p->setPen(QPen{initValue.isEmpty() ? Qt::darkMagenta : Qt::red,0});
+  p->setPen(QPen{misc::themeColor(p, initValue.isEmpty() ? Qt::darkMagenta : Qt::red), 0});
 
   text_br = text_br.marginsAdded(QMargins{3, 3, 3, 3});
   p->drawLine(cx, cy, right ? text_br.right() : text_br.left(), bottom ? text_br.bottom() : text_br.top());

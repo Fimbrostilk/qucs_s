@@ -67,6 +67,72 @@ bool misc::isDarkTheme()
     return is_dark_theme;
 }
 
+bool misc::isSchematicDark(const QPainter *painter)
+{
+    if (!QucsSettings.darkSchematic)
+        return false;
+    if (painter == nullptr)
+        return true;
+    // Exports, prints and image rendering always use the light scheme
+    return dynamic_cast<QWidget*>(painter->device()) != nullptr;
+}
+
+QColor misc::themeColor(const QColor &c)
+{
+    if (!c.isValid())
+        return c;
+
+    float h, s, l, a;
+    c.getHslF(&h, &s, &l, &a);
+    if (l >= 0.5f)
+        return c;
+
+    if (h < 0.0f)
+        h = 0.0f;
+    if (s > 0.9f)
+        s = 0.9f;
+    return QColor::fromHslF(h, s, 1.0f - l, a);
+}
+
+QColor misc::themeColor(const QPainter *painter, const QColor &c)
+{
+    if (!isSchematicDark(painter))
+        return c;
+    return themeColor(c);
+}
+
+QColor misc::themeBrushColor(const QPainter *painter, const QColor &c)
+{
+    if (!isSchematicDark(painter) || !c.isValid())
+        return c;
+
+    float h, s, l, a;
+    c.getHslF(&h, &s, &l, &a);
+    if (l < 0.5f)
+        return c;
+
+    if (h < 0.0f)
+        h = 0.0f;
+    float newL = 1.0f - l;
+    if (newL < 0.08f)
+        newL = 0.08f;
+    return QColor::fromHslF(h, s, newL, a);
+}
+
+QColor misc::schematicBackgroundColor()
+{
+    if (QucsSettings.darkSchematic)
+        return QColor(30, 30, 30);
+    return QucsSettings.BGColor;
+}
+
+QColor misc::schematicGridColor(const QColor &userColor)
+{
+    if (QucsSettings.darkSchematic && userColor.value() < 100)
+        return QColor(80, 80, 80);
+    return userColor;
+}
+
 QString misc::getIconPath(const QString &file)
 {
     QString icon_path =":bitmaps/svg/"; // look for svg version first

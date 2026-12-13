@@ -18,6 +18,7 @@
 #include "id_dialog.h"
 #include "one_point.h"
 #include "schematic.h"
+#include "misc.h"
 
 #include <QPainter>
 
@@ -36,7 +37,7 @@ void ID_Text::paint(QPainter* painter) {
   painter->save();
   painter->translate(x1, y1);
 
-  painter->setPen(QPen(Qt::black,1));
+  painter->setPen(QPen(misc::themeColor(painter, Qt::black),1));
 
   QRect r;
   painter->drawText(QRect(0, 0, 1, 1), Qt::TextDontClip, prefix, &r);

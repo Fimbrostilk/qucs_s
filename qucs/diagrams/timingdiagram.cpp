@@ -52,14 +52,19 @@ void TimingDiagram::paint(QPainter *painter) {
 void TimingDiagram::paintDiagram(QPainter *painter) {
   painter->save();
 
+  const bool themed = !whiteBackground && misc::isSchematicDark(painter);
+
   painter->translate(cx, cy);
 
   for (qucs::Line* line : std::as_const(Lines)) {
-    painter->setPen(line->style);
+    QPen pen = line->style;
+    if (themed)
+      pen.setColor(misc::themeColor(pen.color()));
+    painter->setPen(pen);
     painter->drawLine(line->x1, -line->y1, line->x2, -line->y2);
   }
 
-  painter->setPen(Qt::black);
+  painter->setPen(themed ? misc::themeColor(Qt::black) : Qt::black);
 
   for (Text *pt : std::as_const(Texts)) {
     painter->drawText(pt->x, -pt->y, 1, 1, Qt::TextDontClip, pt->s);
@@ -71,7 +76,7 @@ void TimingDiagram::paintDiagram(QPainter *painter) {
 
     int bx = yAxis.numGraphs+zAxis.numGraphs;
     // draw frame for scroll bar
-    painter->setPen(QPen(Qt::black,0));
+    painter->setPen(QPen(themed ? misc::themeColor(Qt::black) : Qt::black,0));
     painter->drawLine(xAxis.numGraphs, 0, xAxis.numGraphs, 17);
     painter->drawLine(xAxis.numGraphs+17, 0, xAxis.numGraphs+17, 17);
     painter->drawLine(xAxis.numGraphs, 17, x2, 17);

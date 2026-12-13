@@ -104,13 +104,14 @@ Schematic::Schematic(QucsApp *App_, const QString &Name_) :
     a_creatingLib(false)
 {
     setFont(QucsSettings.font);
-    a_GridColor = _settings::Get().item<QString>("GridColor");
+    QColor savedGridColor = _settings::Get().item<QColor>("GridColor");
+    a_GridColor = savedGridColor.isValid() ? savedGridColor : QColor(25, 25, 25);
 
     a_tmpPosX = a_tmpPosY = -100;
 
     setVScrollBarMode(Q3ScrollView::AlwaysOn);
     setHScrollBarMode(Q3ScrollView::AlwaysOn);
-    misc::setWidgetBackgroundColor(viewport(), QucsSettings.BGColor);
+    misc::setWidgetBackgroundColor(viewport(), misc::schematicBackgroundColor());
     viewport()->setMouseTracking(true);
     viewport()->setAcceptDrops(true); // enable drag'n drop
 
@@ -685,8 +686,8 @@ void Schematic::drawPostPaintEvents(QPainter* painter) {
    * are put into a QList (PostedPaintEvents) and processed here
    */
     for (auto p : std::as_const(a_PostedPaintEvents)) {
-        QPen pen(Qt::black);
-        painter->setPen(Qt::black);
+        QPen pen(misc::themeColor(painter, Qt::black));
+        painter->setPen(pen);
         switch (p.pe) {
         case _NotRop:
             painter->setCompositionMode(QPainter::RasterOp_SourceAndNotDestination);
@@ -697,7 +698,8 @@ void Schematic::drawPostPaintEvents(QPainter* painter) {
         case _SelectionRect:
             pen.setCosmetic(true);
             pen.setStyle(Qt::DashLine);
-            pen.setColor(QColor(50, 50, 50, 100));
+            pen.setColor(misc::isSchematicDark(painter) ? QColor(210, 210, 210, 150)
+                                                        : QColor(50, 50, 50, 100));
             painter->setPen(pen);
             painter->fillRect(p.x1, p.y1, p.x2, p.y2, QColor(200, 220, 240, 100));
             painter->drawRect(p.x1, p.y1, p.x2, p.y2);
@@ -717,14 +719,20 @@ void Schematic::drawPostPaintEvents(QPainter* painter) {
         case _Arc:
             painter->drawArc(p.x1, p.y1, p.x2, p.y2, p.a, p.b);
             break;
-        case _DotLine:
-            painter->setPen(Qt::DotLine);
+        case _DotLine: {
+            QPen dotPen(Qt::DotLine);
+            dotPen.setColor(misc::themeColor(painter, Qt::black));
+            painter->setPen(dotPen);
             painter->drawLine(p.x1, p.y1, p.x2, p.y2);
             break;
-        case _DotRect:
-            painter->setPen(Qt::DotLine);
+        }
+        case _DotRect: {
+            QPen dotPen(Qt::DotLine);
+            dotPen.setColor(misc::themeColor(painter, Qt::black));
+            painter->setPen(dotPen);
             painter->drawRect(p.x1, p.y1, p.x2, p.y2);
             break;
+        }
         case _Translate:; //painter2.translate(p.x1, p.y1);
         case _Scale:; //painter2.scale(p.x1,p.y1);
             break;
@@ -1194,7 +1202,7 @@ void Schematic::drawGrid(QPainter* painter) {
     // A grid drawn with pen of 1.0 width reportedly looks good both
     // on standard and HiDPI displays.
     // See here for details https://github.com/ra3xdh/qucs_s/pull/524
-    painter->setPen(QPen{ a_GridColor, 1.0 });
+    painter->setPen(QPen{ misc::schematicGridColor(a_GridColor), 1.0 });
 
     {
         // Draw small cross at origin of coordinates
