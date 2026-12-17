@@ -138,13 +138,13 @@ ADD_SUBDIRECTORY( extsimkernels )
 ADD_SUBDIRECTORY( spicecomponents )
 
 SET(QUCS_SRCS
-  element.cpp	octave_window.cpp	qucsdoc.cpp
+  element.cpp	octave_window.cpp	python_window.cpp	qucsdoc.cpp
   textdoc.cpp  main.cpp	schematic.cpp
   mnemo.cpp	qucs.cpp healer.cpp
   module.cpp	schematic_element.cpp	wire.cpp schematic_render.cpp
   mouseactions.cpp qucs_actions.cpp	schematic_file.cpp
   wirelabel.cpp node.cpp qucs_init.cpp
-  syntax.cpp misc.cpp messagedock.cpp
+  syntax.cpp misc.cpp messagedock.cpp theme.cpp
   settings.cpp
   imagewriter.cpp printerwriter.cpp projectView.cpp
   symbolwidget.cpp wire_planner.cpp
@@ -164,6 +164,7 @@ module.h
 mouseactions.h
 node.h
 octave_window.h
+python_window.h
 qucs.h
 qucsdoc.h
 qucsshortcutmanager.h
@@ -173,6 +174,7 @@ settings.h
 syntax.h
 symbolwidget.h
 textdoc.h
+theme.h
 wire.h
 wirelabel.h
 wire_planner.h
@@ -183,6 +185,7 @@ wire_planner.h
 #
 SET(QUCS_MOC_HDRS
   octave_window.h
+  python_window.h
   qucs.h
   schematic.h
   textdoc.h

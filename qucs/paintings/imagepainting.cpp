@@ -7,6 +7,7 @@
 #include "SVGGalleryDialog.h" // Image templates
 #include "main.h"
 #include "misc.h"
+#include "theme.h"
 #include "qucs.h"
 #include "schematic.h"
 
@@ -299,13 +300,16 @@ bool ImagePainting::Dialog(QWidget* parent) {
   m_statusLabel = new QLabel();
   if (m_renderable && m_renderable->isValid() && imagePath.isEmpty()) {
     m_statusLabel->setText(QObject::tr("Image embedded in schematic"));
-    m_statusLabel->setStyleSheet("color: green; font-style: italic;");
+    m_statusLabel->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Success, false, true, m_statusLabel));
   } else if (!imagePath.isEmpty()) {
     m_statusLabel->setText(QObject::tr("External image file"));
-    m_statusLabel->setStyleSheet("color: blue; font-style: italic;");
+    m_statusLabel->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Info, false, true, m_statusLabel));
   } else {
     m_statusLabel->setText(QObject::tr("No image loaded"));
-    m_statusLabel->setStyleSheet("color: red; font-style: italic;");
+    m_statusLabel->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Error, false, true, m_statusLabel));
   }
 
   // Connect browse button
@@ -489,7 +493,8 @@ void ImagePainting::onBrowseClicked() {
   if (!path.isEmpty()) {
     m_pathEdit->setText(path);
     m_statusLabel->setText(QObject::tr("External image file"));
-    m_statusLabel->setStyleSheet("color: blue; font-style: italic;");
+    m_statusLabel->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Info, false, true, m_statusLabel));
   }
 }
 

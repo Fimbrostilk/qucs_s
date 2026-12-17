@@ -59,6 +59,7 @@ void settingsManager::initDefaults()
     m_Defaults["XyceExecutable"] = "Xyce.exe";
     m_Defaults["RFLayoutExecutable"] = "qucsrflayout.exe";
     m_Defaults["OctaveExecutable"] = "octave.exe";
+    m_Defaults["PythonExecutable"] = "python.exe";
     m_Defaults["IverilogExecutable"] = "iverilog.exe";
     m_Defaults["GhdlExecutable"] = "ghdl.exe";
 #else
@@ -70,6 +71,7 @@ void settingsManager::initDefaults()
     #endif
     m_Defaults["RFLayoutExecutable"] = "qucsrflayout";
     m_Defaults["OctaveExecutable"] = "octave";
+    m_Defaults["PythonExecutable"] = "python3";
     m_Defaults["IverilogExecutable"] = "iverilog";
     m_Defaults["GhdlExecutable"] = "ghdl";
 #endif
@@ -97,6 +99,8 @@ void settingsManager::initDefaults()
     m_Defaults["TextAntiAliasing"] = true;          // Use anti-aliasing for text for a smoother appearance
     m_Defaults["ShowNetNames"] = false;             // Show netlist node names over the schematic
     m_Defaults["DarkSchematic"] = false;            // Dark canvas with light-colored schematic elements
+    m_Defaults["ShowSchematicScrollBars"] = true;   // Show horizontal and vertical scrollbars on schematics
+    m_Defaults["UseProjectVenv"] = true;            // Prefer .venv/venv in current project/workspace for Python
 
     // Not used - Keeping for now
     m_Defaults["AllowLayingWiresAnew"] = false;

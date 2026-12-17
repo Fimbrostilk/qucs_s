@@ -61,6 +61,7 @@
 #include "schematic.h"
 #include "spicecomponents/sp_nutmeg.h"
 #include "textdoc.h"
+#include "theme.h"
 #include "wire.h"
 
 #include "extsimkernels/xyce.h"
@@ -1431,8 +1432,7 @@ void QucsApp::slotApplyCompText() {
   editText->setValidator(&Val_CompProp);
 
   editText->setText(s);
-  editText->setStyleSheet("color: black; background-color: " +
-                          QucsSettings.BGColor.name());
+  editText->setStyleSheet(qucs::theme::inlineEditorStyleSheet());
   editText->setFocus();
   editText->selectAll();
   editText->setParent(Doc->viewport());

@@ -23,6 +23,8 @@
 
 #include "textdoc.h"
 #include "syntax.h"
+#include "main.h"
+#include "misc.h"
 
 
 SyntaxHighlighter::SyntaxHighlighter(TextDoc *textEdit) : QSyntaxHighlighter(textEdit)
@@ -30,24 +32,37 @@ SyntaxHighlighter::SyntaxHighlighter(TextDoc *textEdit) : QSyntaxHighlighter(tex
   Doc = textEdit;
   language = LANG_NONE;
 
-  reservedWordFormat.setForeground(Qt::darkBlue);
+  applyTheme();
+}
+
+void SyntaxHighlighter::applyTheme()
+{
+  auto mapColor = [](const QColor &c) {
+    return QucsSettings.darkSchematic ? misc::themeColor(c) : c;
+  };
+
+  reservedWordFormat.setForeground(mapColor(Qt::darkBlue));
   reservedWordFormat.setFontWeight(QFont::Bold);
 
-  unitFormat.setForeground(Qt::darkRed);;
-  unitFormat.setFontWeight(QFont::StyleItalic);;
+  unitFormat.setForeground(mapColor(Qt::darkRed));
+  unitFormat.setFontWeight(QFont::StyleItalic);
 
-  datatypeFormat.setForeground(Qt::darkBlue);;
-  datatypeFormat.setFontWeight(QFont::Bold);;
+  datatypeFormat.setForeground(mapColor(Qt::darkBlue));
+  datatypeFormat.setFontWeight(QFont::Bold);
 
-  directiveFormat.setForeground(Qt::darkBlue);;
-  directiveFormat.setFontWeight(QFont::Bold);;
+  directiveFormat.setForeground(mapColor(Qt::darkBlue));
+  directiveFormat.setFontWeight(QFont::Bold);
 
-  functionFormat.setForeground(Qt::darkGreen);;
-  functionFormat.setFontWeight(QFont::Bold);;
+  functionFormat.setForeground(mapColor(Qt::darkGreen));
+  functionFormat.setFontWeight(QFont::Bold);
 
-  commentFormat.setForeground(Qt::gray);;
-  commentFormat.setFontWeight(QFont::StyleItalic);;
+  commentFormat.setForeground(QucsSettings.darkSchematic ? QColor(145, 155, 165) : QColor(Qt::gray));
+  commentFormat.setFontWeight(QFont::StyleItalic);
 
+  if (language != LANG_NONE) {
+    setLanguage(language);
+    rehighlight();
+  }
 }
 
 SyntaxHighlighter::~SyntaxHighlighter()
@@ -58,6 +73,7 @@ SyntaxHighlighter::~SyntaxHighlighter()
 void SyntaxHighlighter::setLanguage(int lang)
 {
   language = lang;
+  highlightingRules.clear();
 
   HighlightingRule rule;
 
@@ -203,6 +219,29 @@ void SyntaxHighlighter::setLanguage(int lang)
         functionPattern << "\\bplot\\b";
 
         commentPattern << "//[^\n]*";
+
+    break;
+  case LANG_PYTHON:
+
+        reservedWordPattern << "\\band\\b" << "\\bas\\b" << "\\bassert\\b" << "\\bbreak\\b"
+                            << "\\bclass\\b" << "\\bcontinue\\b" << "\\bdef\\b" << "\\bdel\\b"
+                            << "\\belif\\b" << "\\belse\\b" << "\\bexcept\\b" << "\\bfinally\\b"
+                            << "\\bfor\\b" << "\\bfrom\\b" << "\\bglobal\\b" << "\\bif\\b"
+                            << "\\bimport\\b" << "\\bin\\b" << "\\bis\\b" << "\\blambda\\b"
+                            << "\\bnot\\b" << "\\bor\\b" << "\\bpass\\b" << "\\braise\\b"
+                            << "\\breturn\\b" << "\\btry\\b" << "\\bwhile\\b" << "\\bwith\\b"
+                            << "\\byield\\b";
+
+        datatypePattern << "\\bNone\\b" << "\\bTrue\\b" << "\\bFalse\\b"
+                        << "\\bint\\b" << "\\bfloat\\b" << "\\bcomplex\\b"
+                        << "\\bstr\\b" << "\\blist\\b" << "\\bdict\\b"
+                        << "\\btuple\\b" << "\\bset\\b" << "\\bbool\\b";
+
+        functionPattern << "\\bprint\\b" << "\\blen\\b" << "\\brange\\b"
+                        << "\\benumerate\\b" << "\\bzip\\b" << "\\bopen\\b"
+                        << "\\bQucsDataset\\b";
+
+        commentPattern << "#[^\n]*";
 
     break;
     }

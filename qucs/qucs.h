@@ -40,6 +40,7 @@ class SimMessage;
 class MouseActions;
 class SearchDialog;
 class OctaveWindow;
+class PythonWindow;
 class MessageDock;
 class ProjectView;
 class ContextMenuTabWidget;
@@ -121,6 +122,8 @@ public:
   static bool isTextDocument(QWidget *);
   /// @brief Applies/removes the dark palette of the main dock window.
   void updateDarkSchematicUi();
+  /// @brief Shows or hides scrollbars across all open schematic tabs.
+  void applySchematicScrollBars(bool show);
 
   QString ProjName; // name of the project, that is open
   // QHash<QString,QString> schNameHash; // QHash for the schematic files lookup
@@ -324,6 +327,8 @@ private:
   QTabWidget *TabView;
   QDockWidget *octDock;
   OctaveWindow *octave;
+  QDockWidget *pyDock;
+  PythonWindow *python;
   MessageDock *messageDock;
 
   QListView *Projects;
@@ -404,8 +409,13 @@ public slots:
 private slots:
   void slotViewBrowseDock(bool toggle); // toggle the dock window
   void slotViewOctaveDock(bool);        // toggle the dock window
+  void slotViewPythonDock(bool);        // toggle the Python dock window
+  void slotViewSchematicScrollBars(bool toggle);
   void slotToggleOctave(bool);
+  void slotTogglePython(bool);
   void slotToggleDock(bool);
+  void slotPythonLoadCurrentDataset();
+  void slotCallJupyter();
   void slotHelpAbout(); // shows an about dialog
 
   ///
@@ -420,8 +430,11 @@ private:
   void initStatusBar(); // setup the statusbar
 
   void openFileFromProjectView(const QFileInfo &Info, const QString &note);
+  QString resolveCurrentDatasetPath(QString *schematicPathOut = nullptr) const;
+  QString resolveDatasetPathForDoc(const QucsDoc *doc) const;
 
-  QAction *helpAboutApp, *helpAboutQt, *viewBrowseDock, *viewOctaveDock;
+  QAction *helpAboutApp, *helpAboutQt, *viewBrowseDock, *viewOctaveDock,
+      *viewPythonDock, *viewSchematicScrollBars;
 
   // menus contain the items of their menubar
   enum { MaxRecentFiles = 8, MaxRecentProjects = 8 };
@@ -444,8 +457,8 @@ private:
   // This is rather cumbersome -> Make this with a QScrollView instead??
   QShortcut *cursorUp, *cursorLeft, *cursorRight, *cursorDown;
 
-  QLabel *WarningLabel, *PositionLabel,
-      *DiagramValuesLabel; // labels in status bar
+  QLabel *WarningLabel = nullptr, *PositionLabel = nullptr,
+      *DiagramValuesLabel = nullptr; // labels in status bar
   // QLabel *SimulatorLabel;
 
   /* **************************************************
@@ -467,7 +480,7 @@ public:
       *changeProps, *addToProj, *editFind, *insEntity, *selectMarker,
       *createLib, *callConverter, *graph2csv, *callAtt, *centerHor, *centerVert,
       *loadModule, *buildModule, *callPwrComb, *callRFLayout, *callSPAR_Viewer,
-      *callRxcalc, *callSmithChartTool;
+      *callRxcalc, *callSmithChartTool, *callJupyter;
 
   QAction *helpQucsIndex;
   QAction *simSettings;

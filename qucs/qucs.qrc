@@ -114,5 +114,6 @@
         <file>bitmaps/svg/nocore.svg</file>
         <file>bitmaps/svg/ImagePainting.svg</file>
         <file>bitmaps/svg/systemcommand.svg</file>
+        <file>bitmaps/svg/chevron_down_light.svg</file>
     </qresource>
 </RCC>

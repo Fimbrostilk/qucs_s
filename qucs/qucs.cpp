@@ -75,10 +75,12 @@
 #include "extsimkernels/externsimdialog.h"
 #include "dialogs/tuner.h"
 #include "octave_window.h"
+#include "python_window.h"
 #include "printerwriter.h"
 #include "imagewriter.h"
 #include "qucslib_common.h"
 #include "misc.h"
+#include "theme.h"
 #include "extsimkernels/verilogawriter.h"
 #include "extsimkernels/CdlNetlistWriter.h"
 #include "extsimkernels/simsettingsdialog.h"
@@ -118,6 +120,7 @@ QucsApp::QucsApp(bool netlist2Console) :
     tr("Verilog Sources") + " (*.v);;" +
     tr("Verilog-A Sources") + " (*.va);;" +
     tr("Octave Scripts") + " (*.m *.oct);;" +
+    tr("Python Scripts") + " (*.py);;" +
     tr("Spice Files") + QStringLiteral(" (") + QucsSettings.spiceExtensions.join(" ") + QStringLiteral(");;") +
     tr("Any File")+" (*)";
 
@@ -137,6 +140,7 @@ QucsApp::QucsApp(bool netlist2Console) :
   initStatusBar();
   viewBrowseDock->setChecked(true);
   slotViewOctaveDock(false);
+  slotViewPythonDock(false);
   slotUpdateRecentFiles();
   slotUpdateRecentProjects();
   initCursorMenu();
@@ -307,6 +311,7 @@ void QucsApp::initView()
 #endif
 
   dock = new QDockWidget(tr("Main Dock"),this);
+  dock->setObjectName("MainDock");
   TabView = new QTabWidget(dock);
   TabView->setTabPosition(QTabWidget::West);
 #if __APPLE__
@@ -400,68 +405,6 @@ void QucsApp::initView()
   CompComps->setIconSize(QSize(64,64));
   CompComps->setAcceptDrops(false);
 
-  const QString itemStyle = R"(
-      QListWidget {
-          background: white;
-          color: black;
-          outline: none;
-          padding: 0px;
-          margin: 0px;
-      }
-
-      QListWidget::item {
-          position: relative;
-          margin-top: 0px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-bottom: 0px;
-          border: none;
-          border-radius: 2px;
-          outline: none;
-          background-color: transparent;
-      }
-
-      QListWidget::item:hover {
-          background-color: rgba(220, 242, 255, 0.75);
-      }
-
-      QListWidget::item:selected {
-          position: relative;
-          background-color: rgba(181, 227, 255, 0.75);
-          border: none;
-          color: black;
-          margin: 0px;
-      }
-
-      QListWidget::item:selected:focus {
-          position: relative;
-          background-color: rgba(181, 227, 255, 0.75);
-          border: none;
-          color: black;
-          margin: 0px;
-      }
-
-      QListWidget::item:selected:!focus {
-          position: relative;
-          background-color: rgba(222, 222, 223, 0.75);
-          border: none;
-          color: black;
-          margin: 0px;
-      }
-
-      QListWidget::item:selected:hover {
-          position: relative;
-          border: 1px solid black; /* Black border when selected and hovered */
-          padding-top:-1px;
-      }
-
-      QListWidget::item:focus {
-          outline: none; /* Remove the default focus outline */
-      }
-  )";
-
-  CompComps->setStyleSheet(itemStyle);
-
   // Setup component search box and button.
   CompSearch = new QLineEdit(this);
   CompSearch->setPlaceholderText(tr("Search Components"));
@@ -553,7 +496,6 @@ void QucsApp::initView()
   dock->setWidget(TabView);
   dock->setAllowedAreas(Qt::LeftDockWidgetArea);
   this->addDockWidget(Qt::LeftDockWidgetArea, dock);
-  updateDarkSchematicUi();
   TabView->setCurrentIndex(2);
 
 #if __APPLE__
@@ -566,15 +508,30 @@ void QucsApp::initView()
   // ----------------------------------------------------------
   // Octave docking window
   octDock = new QDockWidget(tr("Octave Dock"));
+  octDock->setObjectName("OctaveDock");
 
   connect(octDock, SIGNAL(visibilityChanged(bool)), SLOT(slotToggleOctave(bool)));
   octave = new OctaveWindow(octDock);
   this->addDockWidget(Qt::BottomDockWidgetArea, octDock);
   this->setCorner(Qt::BottomLeftCorner  , Qt::LeftDockWidgetArea);
 
+  // Python docking window
+  pyDock = new QDockWidget(tr("Python Dock"));
+  pyDock->setObjectName("PythonDock");
+
+  connect(pyDock, SIGNAL(visibilityChanged(bool)), SLOT(slotTogglePython(bool)));
+  python = new PythonWindow(pyDock);
+  connect(python, &PythonWindow::requestLoadCurrentDataset,
+          this, &QucsApp::slotPythonLoadCurrentDataset);
+  connect(python, &PythonWindow::requestOpenCurrentInJupyter,
+          this, &QucsApp::slotCallJupyter);
+  this->addDockWidget(Qt::BottomDockWidgetArea, pyDock);
+  this->tabifyDockWidget(octDock, pyDock);
+
   // ............................................
 
   messageDock = new MessageDock(this);
+  updateDarkSchematicUi();
 
     // initial projects directory model
     a_homeDirModel = new QucsFileSystemModel(this);
@@ -950,7 +907,7 @@ void QucsApp::slotSetCompView (int index)
         // default icon
         vaIcon = QPixmap(":/bitmaps/editdelete.png");
       }
-      QListWidgetItem *icon = new QListWidgetItem(vaIcon, Name);
+      QListWidgetItem *icon = new QListWidgetItem(misc::themeIconPixmap(vaIcon), Name);
       icon->setToolTip(Name);
       icon->setData(Qt::UserRole + 1, catIdx);
       icon->setData(Qt::UserRole + 2, compIdx);
@@ -973,9 +930,9 @@ void QucsApp::slotSetCompView (int index)
         QString icon_path = misc::getIconPath(QString (File));
         QListWidgetItem *icon = new QListWidgetItem(Name);
         if (QFileInfo::exists(icon_path)) {
-            icon->setIcon(QPixmap(icon_path));
+            icon->setIcon(misc::themeIconPixmap(QPixmap(icon_path)));
         } else {
-            icon->setIcon(*(*it)->icon);
+            icon->setIcon(misc::themeIconPixmap(*(*it)->icon));
         }
         icon->setToolTip(Name);
         icon->setData(Qt::UserRole + 1, catIdx);
@@ -1032,9 +989,9 @@ void QucsApp::slotSearchComponent(const QString &searchText)
             QString icon_path = misc::getIconPath(QString (File));
             QListWidgetItem *icon = new QListWidgetItem(Name);
             if (QFileInfo::exists(icon_path)) {
-                icon->setIcon(QPixmap(icon_path));
+                icon->setIcon(misc::themeIconPixmap(QPixmap(icon_path)));
             } else {
-                icon->setIcon(*(*modit)->icon);
+                icon->setIcon(misc::themeIconPixmap(*(*modit)->icon));
             }
             icon->setToolTip(it + ": " + Name);
             // add component category and module indexes to the icon
@@ -1077,7 +1034,7 @@ void QucsApp::slotSearchComponent(const QString &searchText)
         }
 
         // Add icon an name tag to dock
-        QListWidgetItem *icon = new QListWidgetItem(vaIcon, vaName);
+        QListWidgetItem *icon = new QListWidgetItem(misc::themeIconPixmap(vaIcon), vaName);
         icon->setToolTip(tr("verilog-a user devices") + ": " + vaName);
         // Verilog-A is the last category
         icon->setData(Qt::UserRole + 1, catIdx-1);
@@ -1555,6 +1512,7 @@ void QucsApp::openProject(const QString& Path)
 
   QucsSettings.QucsWorkDir.setPath(ProjDir.path());
   octave->adjustDirectory();
+  python->adjustDirectory();
 
   Content->setProjPath(QucsSettings.QucsWorkDir.absolutePath());
 
@@ -1627,6 +1585,7 @@ void QucsApp::slotMenuProjClose()
   setWindowTitle(windowTitle);
   QucsSettings.QucsWorkDir.setPath(QucsSettings.qucsWorkspaceDir.absolutePath());
   octave->adjustDirectory();
+  python->adjustDirectory();
 
   Content->setProjPath("");
 
@@ -1925,7 +1884,7 @@ bool QucsApp::saveAs()
     }
 
     // list of known file extensions
-    QString ext = "vhdl;vhd;v;va;sch;dpl;m;oct;net;qnet;ckt;cir;sp;txt;sym";
+    QString ext = "vhdl;vhd;v;va;sch;dpl;m;oct;py;net;qnet;ckt;cir;sp;txt;sym";
     QStringList extlist = ext.split (';');
 
     if(isTextDocument (w)) {
@@ -1933,6 +1892,7 @@ bool QucsApp::saveAs()
               << tr("Verilog Sources")+" (*.v);;"
               << tr("Verilog-A Sources")+" (*.va);;"
               << tr("Octave Scripts")+" (*.m *.oct);;"
+              << tr("Python Scripts")+" (*.py);;"
               << tr("Qucs Netlist")+" (*.net *.qnet);;"
               << tr("SPICE Netlist")+" (*.ckt *.cir *.sp);;"
               << tr("Plain Text")+" (*.txt);;"
@@ -2782,6 +2742,15 @@ void QucsApp::slotSimulate(QWidget *w)
     return;
   }
 
+  if(Info.suffix() == "py") {
+    // It is a Python script.
+    if(Doc->getDocChanged())
+      Doc->save();
+    slotViewPythonDock(true);
+    python->runPythonScript(Doc->getDocName());
+    return;
+  }
+
   if (ext == "dpl") {
       // simulation started from Data Display: open referenced schematic
       w = getSchematicWidget(Doc);
@@ -2847,8 +2816,13 @@ void QucsApp::slotAfterSimulation(int Status, SimMessage *sim)
   else {
     if(sim->SimRunScript) {
       // run script
-      octave->startOctave();
-      octave->runOctaveScript(sim->Script);
+      if (sim->Script.endsWith(".py", Qt::CaseInsensitive)) {
+        slotViewPythonDock(true);
+        python->runPythonScript(QFileInfo(sim->DocName).dir().filePath(sim->Script));
+      } else {
+        octave->startOctave();
+        octave->runOctaveScript(sim->Script);
+      }
     }
     if(sim->SimOpenDpl) {
       // switch to data display
@@ -2863,7 +2837,13 @@ void QucsApp::slotAfterSimulation(int Status, SimMessage *sim)
     }
     else {
         if(w) {
-            if(!isTextDocument (sim->DocWidget)) {
+            if (python && w) {
+    const QString datPath = resolveDatasetPathForDoc(getDoc());
+    if (!datPath.isEmpty())
+      python->loadDataset(datPath, false);
+  }
+
+  if(!isTextDocument (sim->DocWidget)) {
                 int idx = Category::getModulesNr (QObject::tr("diagrams"));
                 CompChoose->setCurrentIndex(idx);   // switch to diagrams
                 slotSetCompView (idx);
@@ -2872,6 +2852,12 @@ void QucsApp::slotAfterSimulation(int Status, SimMessage *sim)
             }
         }
     }
+  }
+
+  if (python && w) {
+    const QString datPath = resolveDatasetPathForDoc(getDoc());
+    if (!datPath.isEmpty())
+      python->loadDataset(datPath, false);
   }
 
   if(!isTextDocument (sim->DocWidget)) {
@@ -3365,39 +3351,167 @@ bool QucsApp::isTextDocument(QWidget *w) {
 // ---------------------------------------------------------
 void QucsApp::updateDarkSchematicUi()
 {
-  if (!dock)
-    return;
+  const bool dark = QucsSettings.darkSchematic;
 
-  if (!QucsSettings.darkSchematic) {
-    dock->setPalette(QPalette());
-    return;
+  auto applyDockTheme = [&](QDockWidget *dockWidget, const QString &darkQss) {
+    if (!dockWidget)
+      return;
+    if (!dark) {
+      dockWidget->setAutoFillBackground(false);
+      dockWidget->setStyleSheet(QString());
+      dockWidget->setPalette(QPalette());
+    } else {
+      dockWidget->setAutoFillBackground(true);
+      dockWidget->setPalette(qucs::theme::darkDockPalette(dockWidget->palette()));
+      dockWidget->setStyleSheet(darkQss);
+    }
+  };
+
+  applyDockTheme(dock, qucs::theme::mainDockDarkStyleSheet());
+  applyDockTheme(octDock, qucs::theme::dockDarkStyleSheet(QStringLiteral("OctaveDock")));
+  applyDockTheme(pyDock, qucs::theme::dockDarkStyleSheet(QStringLiteral("PythonDock")));
+  if (messageDock && messageDock->msgDock) {
+    applyDockTheme(messageDock->msgDock,
+                   qucs::theme::dockDarkStyleSheet(QStringLiteral("MessageDock")));
   }
 
-  const QColor window(45, 45, 45);
-  const QColor base(30, 30, 30);
-  const QColor text(220, 220, 220);
-  const QColor disabled(127, 127, 127);
+  if (CompComps) {
+    CompComps->setStyleSheet(qucs::theme::compListStyleSheet(dark));
+    if (CompSearch && !CompSearch->text().isEmpty()) {
+      slotSearchComponent(CompSearch->text());
+    } else if (CompChoose && CompChoose->count() > 0) {
+      slotSetCompView(CompChoose->currentIndex());
+    }
+  }
 
-  QPalette p = dock->palette();
-  p.setColor(QPalette::Window, window);
-  p.setColor(QPalette::WindowText, text);
-  p.setColor(QPalette::Base, base);
-  p.setColor(QPalette::AlternateBase, window);
-  p.setColor(QPalette::ToolTipBase, base);
-  p.setColor(QPalette::ToolTipText, text);
-  p.setColor(QPalette::Text, text);
-  p.setColor(QPalette::Button, window);
-  p.setColor(QPalette::ButtonText, text);
-  p.setColor(QPalette::BrightText, Qt::red);
-  p.setColor(QPalette::Link, QColor(120, 170, 255));
-  p.setColor(QPalette::Highlight, QColor(42, 130, 218));
-  p.setColor(QPalette::HighlightedText, Qt::white);
-  p.setColor(QPalette::PlaceholderText, QColor(160, 160, 160));
-  p.setColor(QPalette::Disabled, QPalette::WindowText, disabled);
-  p.setColor(QPalette::Disabled, QPalette::Text, disabled);
-  p.setColor(QPalette::Disabled, QPalette::ButtonText, disabled);
-  p.setColor(QPalette::Disabled, QPalette::Base, window);
-  dock->setPalette(p);
+  if (Symbol)
+    Symbol->update();
+
+  if (octave)
+    octave->applyTheme();
+
+  if (python)
+    python->applyTheme();
+
+  if (WarningLabel) {
+    misc::setWidgetForegroundColor(WarningLabel,
+                                   qucs::theme::statusNormalColor(statusBar()));
+  }
+
+  if (DocumentTab) {
+    for (int i = 0; i < DocumentTab->count(); ++i) {
+      QWidget *w = DocumentTab->widget(i);
+      if (isTextDocument(w)) {
+        static_cast<TextDoc*>(w)->applyTheme();
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------
+QString QucsApp::resolveDatasetPathForDoc(const QucsDoc *doc) const
+{
+  if (!doc || doc->getDocName().isEmpty())
+    return QString();
+
+  const QFileInfo docInfo(doc->getDocName());
+  const QDir dir = docInfo.dir();
+  const QString base = docInfo.completeBaseName();
+
+  QString preferredExt;
+  switch (QucsSettings.DefaultSimulator) {
+  case spicecompat::simNgspice:
+    preferredExt = QStringLiteral(".dat.ngspice");
+    break;
+  case spicecompat::simXyce:
+    preferredExt = QStringLiteral(".dat.xyce");
+    break;
+  case spicecompat::simSpiceOpus:
+    preferredExt = QStringLiteral(".dat.spopus");
+    break;
+  default:
+    preferredExt = QStringLiteral(".dat");
+    break;
+  }
+
+  const QString preferred = dir.filePath(base + preferredExt);
+  if (QFileInfo::exists(preferred))
+    return preferred;
+
+  if (!doc->getDataSet().isEmpty()) {
+    const QString explicitPath = dir.filePath(doc->getDataSet());
+    if (QFileInfo::exists(explicitPath))
+      return explicitPath;
+  }
+
+  const QStringList fallbackExts = {
+      QStringLiteral(".dat.ngspice"),
+      QStringLiteral(".dat.xyce"),
+      QStringLiteral(".dat.spopus"),
+      QStringLiteral(".dat"),
+  };
+  QString newestPath;
+  QDateTime newestTime;
+  for (const QString &ext : fallbackExts) {
+    const QFileInfo fi(dir.filePath(base + ext));
+    if (fi.exists() && (!newestTime.isValid() || fi.lastModified() > newestTime)) {
+      newestTime = fi.lastModified();
+      newestPath = fi.absoluteFilePath();
+    }
+  }
+  if (!newestPath.isEmpty())
+    return newestPath;
+
+  return preferred;
+}
+
+// ---------------------------------------------------------
+QString QucsApp::resolveCurrentDatasetPath(QString *schematicPathOut) const
+{
+  if (!DocumentTab || !DocumentTab->currentWidget())
+    return QString();
+
+  QWidget *w = DocumentTab->currentWidget();
+  QucsDoc *doc = isTextDocument(w)
+                     ? static_cast<QucsDoc *>(static_cast<TextDoc *>(w))
+                     : static_cast<QucsDoc *>(static_cast<Schematic *>(w));
+  if (!doc)
+    return QString();
+
+  if (schematicPathOut)
+    *schematicPathOut = doc->getDocName();
+
+  return resolveDatasetPathForDoc(doc);
+}
+
+// ---------------------------------------------------------
+void QucsApp::slotPythonLoadCurrentDataset()
+{
+  if (!python)
+    return;
+
+  slotViewPythonDock(true);
+  const QString datPath = resolveCurrentDatasetPath();
+  if (datPath.isEmpty()) {
+    QMessageBox::information(this, tr("Python Dock"),
+                             tr("Save and simulate a schematic first to load its dataset."));
+    return;
+  }
+  python->loadDataset(datPath, true);
+}
+
+// ---------------------------------------------------------
+void QucsApp::slotCallJupyter()
+{
+  if (!python)
+    return;
+
+  slotViewPythonDock(true);
+  QString schPath;
+  const QString datPath = resolveCurrentDatasetPath(&schPath);
+  if (python->openInJupyter(datPath, schPath)) {
+    Content->refresh();
+  }
 }
 
 // ---------------------------------------------------------
@@ -3960,15 +4074,15 @@ bool QucsApp::runSchematicChecks(QWidget *w, bool isPreSimulation)
     QString severity;
     switch (issue.severity){
     case 1: // Critical
-      severityColor = Qt::red;
+      severityColor = qucs::theme::semanticColor(qucs::theme::SemanticColor::Error, textArea);
       severity = QString("Critical");
       break;
     case 2: // Warning
-      severityColor = Qt::darkYellow;
+      severityColor = qucs::theme::semanticColor(qucs::theme::SemanticColor::Warning, textArea);
       severity = QString("Warning");
       break;
     case 3: // Minor
-      severityColor = Qt::blue;
+      severityColor = qucs::theme::semanticColor(qucs::theme::SemanticColor::Info, textArea);
       severity = QString("Minor");
       break;
     }
@@ -4136,10 +4250,20 @@ void QucsApp::slotAfterSpiceSimulation(ExternSimDialog *SimDlg)
     if (sch != nullptr) {
         sch->reloadGraphs();
         sch->viewport()->update();
+        if (python) {
+          const QString datPath = resolveDatasetPathForDoc(sch);
+          if (!datPath.isEmpty())
+            python->loadDataset(datPath, false);
+        }
         if (sch->getSimRunScript()) {
           // run script
-          octave->startOctave();
-          octave->runOctaveScript(sch->getScript());
+          if (sch->getScript().endsWith(".py", Qt::CaseInsensitive)) {
+            slotViewPythonDock(true);
+            python->runPythonScript(QFileInfo(sch->getDocName()).dir().filePath(sch->getScript()));
+          } else {
+            octave->startOctave();
+            octave->runOctaveScript(sch->getScript());
+          }
         }
     }
     if (TuningMode) {

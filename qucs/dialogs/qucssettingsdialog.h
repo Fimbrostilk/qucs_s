@@ -127,6 +127,9 @@ private slots:
     /// @brief Opens a file picker to set the Octave executable path.
     void slotOctaveDirBrowse();
 
+    /// @brief Opens a file picker to set the Python executable path.
+    void slotPythonDirBrowse();
+
     /// @brief Opens a file picker to set the OpenVAF executable path.
     void slotOpenVAFDirBrowse();
 
@@ -177,6 +180,9 @@ public:
     /// @brief Enables the dark color scheme for the schematic canvas.
     QCheckBox *checkDarkSchematic;
 
+    /// @brief Shows or hides scrollbars in the schematic canvas.
+    QCheckBox *checkSchematicScrollBars;
+
     /// @brief Enables anti-aliasing for diagram graphs.
     QCheckBox *checkAntiAliasing;
 
@@ -194,6 +200,9 @@ public:
 
     /// @brief Enables checking the schematic before saving it.
     QCheckBox *validateOnSave;
+
+    /// @brief Prefers a project/workspace .venv when launching Python or Jupyter.
+    QCheckBox *checkUseProjectVenv;
 
     /// @brief Selects the application language.
     QComboBox *LanguageCombo;
@@ -225,6 +234,7 @@ public:
     QLineEdit *admsXmlEdit;         ///< AdmsXml binary directory path.
     QLineEdit *ascoEdit;            ///< ASCO binary directory path.
     QLineEdit *octaveEdit;          ///< Octave executable path.
+    QLineEdit *pythonEdit;          ///< Python executable path.
     QLineEdit *OpenVAFEdit;         ///< OpenVAF executable path.
     QLineEdit *RFLayoutEdit;        ///< Qucs-RFLayout executable path.
     QLineEdit *graphLineWidthEdit;  ///< Default graph line thickness.

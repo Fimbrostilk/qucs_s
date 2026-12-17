@@ -36,6 +36,7 @@
 #include "schematic.h"
 #include "settings.h"
 #include "../misc.h"
+#include "../theme.h"
 
 #include <QWidget>
 #include <QLabel>
@@ -221,28 +222,34 @@ QucsSettingsDialog::QucsSettingsDialog(QucsApp *parent)
     appAppearanceGrid->addWidget(checkDarkSchematic, 6, 1);
     checkDarkSchematic->setChecked(QucsSettings.darkSchematic);
 
-    appAppearanceGrid->addWidget(new QLabel(tr("Draw diagrams with anti-aliasing feature:")), 7, 0);
+    appAppearanceGrid->addWidget(new QLabel(tr("Show schematic scrollbars:")), 7, 0);
+    checkSchematicScrollBars = new QCheckBox(appSettingsTab);
+    checkSchematicScrollBars->setToolTip(tr("Show horizontal and vertical scrollbars on the schematic canvas."));
+    appAppearanceGrid->addWidget(checkSchematicScrollBars, 7, 1);
+    checkSchematicScrollBars->setChecked(_settings::Get().item<bool>("ShowSchematicScrollBars"));
+
+    appAppearanceGrid->addWidget(new QLabel(tr("Draw diagrams with anti-aliasing feature:")), 8, 0);
     checkAntiAliasing = new QCheckBox(appSettingsTab);
     checkAntiAliasing->setToolTip(tr("Use anti-aliasing for graphs for a smoother appearance."));
-    appAppearanceGrid->addWidget(checkAntiAliasing, 7, 1);
+    appAppearanceGrid->addWidget(checkAntiAliasing, 8, 1);
     checkAntiAliasing->setChecked(QucsSettings.GraphAntiAliasing);
 
-    appAppearanceGrid->addWidget(new QLabel(tr("Draw text with anti-aliasing feature:")), 8, 0);
+    appAppearanceGrid->addWidget(new QLabel(tr("Draw text with anti-aliasing feature:")), 9, 0);
     checkTextAntiAliasing = new QCheckBox(appSettingsTab);
     checkTextAntiAliasing->setToolTip(tr("Use anti-aliasing for text for a smoother appearance."));
-    appAppearanceGrid->addWidget(checkTextAntiAliasing, 8, 1);
+    appAppearanceGrid->addWidget(checkTextAntiAliasing, 9, 1);
     checkTextAntiAliasing->setChecked(QucsSettings.TextAntiAliasing);
 
-    appAppearanceGrid->addWidget(new QLabel(tr("Default graph line thickness:"), appSettingsTab), 9, 0);
+    appAppearanceGrid->addWidget(new QLabel(tr("Default graph line thickness:"), appSettingsTab), 10, 0);
     graphLineWidthEdit = new QLineEdit(appSettingsTab);
     graphLineWidthEdit->setValidator(val50);
-    appAppearanceGrid->addWidget(graphLineWidthEdit, 9, 1);
+    appAppearanceGrid->addWidget(graphLineWidthEdit, 10, 1);
 
-    appAppearanceGrid->addWidget(new QLabel(tr("App Style:"), appSettingsTab), 10, 0);
+    appAppearanceGrid->addWidget(new QLabel(tr("App Style:"), appSettingsTab), 11, 0);
     QStringList styles = QStyleFactory::keys(); // Get available styles
     StyleCombo = new QComboBox(appSettingsTab);
     StyleCombo->addItems(styles);
-    appAppearanceGrid->addWidget(StyleCombo,10,1);
+    appAppearanceGrid->addWidget(StyleCombo,11,1);
 
 
     // Retrieve the current style and set it as selected
@@ -455,6 +462,20 @@ QucsSettingsDialog::QucsSettingsDialog(QucsApp *parent)
     stdPathsGrid->addWidget(RFLButt, 5, 2);
     connect(RFLButt, SIGNAL(clicked()), SLOT(slotRFLayoutDirBrowse()));
 
+    stdPathsGrid->addWidget(new QLabel(tr("Python Path:"), stdPathsGroup), 6, 0);
+    pythonEdit = new QLineEdit(locationsTab);
+    pythonEdit->setToolTip(tr("Python executable (e.g. python3 or a venv/conda python binary)."));
+    stdPathsGrid->addWidget(pythonEdit, 6, 1);
+    QPushButton *PythonButt = new QPushButton(tr("Browse"));
+    stdPathsGrid->addWidget(PythonButt, 6, 2);
+    connect(PythonButt, SIGNAL(clicked()), SLOT(slotPythonDirBrowse()));
+
+    stdPathsGrid->addWidget(new QLabel(tr("Prefer project .venv:"), stdPathsGroup), 7, 0);
+    checkUseProjectVenv = new QCheckBox(locationsTab);
+    checkUseProjectVenv->setToolTip(
+        tr("Automatically use .venv/venv inside the active project or workspace if present."));
+    stdPathsGrid->addWidget(checkUseProjectVenv, 7, 1);
+
     locationsGrid->addWidget(stdPathsGroup, 0, 0, 1, 3);
 
 
@@ -577,6 +598,8 @@ QucsSettingsDialog::QucsSettingsDialog(QucsApp *parent)
     admsXmlEdit->setText(QucsSettings.AdmsXmlBinDir.canonicalPath());
     ascoEdit->setText(QucsSettings.AscoBinDir.canonicalPath());
     octaveEdit->setText(QucsSettings.OctaveExecutable);
+    pythonEdit->setText(_settings::Get().item<QString>("PythonExecutable"));
+    checkUseProjectVenv->setChecked(_settings::Get().item<bool>("UseProjectVenv"));
     OpenVAFEdit->setText(QucsSettings.OpenVAFExecutable);
     RFLayoutEdit->setText(QucsSettings.RFLayoutExecutable);
 
@@ -688,27 +711,27 @@ void QucsSettingsDialog::slotApply()
         changed = true;
     }
 
+    if (checkSchematicScrollBars->isChecked() != _settings::Get().item<bool>("ShowSchematicScrollBars"))
+    {
+        App->applySchematicScrollBars(checkSchematicScrollBars->isChecked());
+        changed = true;
+    }
+
     if(bgColorChanged || darkSchematicChanged)
     {
         int No=0;
         QWidget *w;
 
         while((w=App->DocumentTab->widget(No++)) != 0) {
-          QWidget *vp;
-          QColor color;
           if(QucsApp::isTextDocument(w)) {
-            vp = ((TextDoc*)w)->viewport();
-            color = QucsSettings.BGColor;
+            static_cast<TextDoc*>(w)->applyTheme();
           } else {
-            vp = ((Schematic*)w)->viewport();
-            color = misc::schematicBackgroundColor();
-          }
-          QPalette p = vp->palette();
-          p.setColor(vp->backgroundRole(), color);
-          vp->setPalette(p);
-
-          if(!QucsApp::isTextDocument(w))
+            QWidget *vp = ((Schematic*)w)->viewport();
+            QPalette p = vp->palette();
+            p.setColor(vp->backgroundRole(), misc::schematicBackgroundColor());
+            vp->setPalette(p);
             vp->update();
+          }
         }
     }
 
@@ -721,6 +744,7 @@ void QucsSettingsDialog::slotApply()
           _settings::Get().setItem<QString>("AppStyle",  selectedStyle);
           // update cached variable
           QucsSettings.hasDarkTheme = misc::isDarkTheme();
+          App->updateDarkSchematicUi();
           changed = true;  
         } 
     }
@@ -825,6 +849,8 @@ void QucsSettingsDialog::slotApply()
     QucsSettings.AdmsXmlBinDir.setPath(admsXmlEdit->text());
     QucsSettings.AscoBinDir.setPath(ascoEdit->text());
     QucsSettings.OctaveExecutable = octaveEdit->text();
+    _settings::Get().setItem<QString>("PythonExecutable", pythonEdit->text().trimmed());
+    _settings::Get().setItem<bool>("UseProjectVenv", checkUseProjectVenv->isChecked());
     QucsSettings.OpenVAFExecutable = OpenVAFEdit->text();
     QucsSettings.RFLayoutExecutable = RFLayoutEdit->text();
 
@@ -976,6 +1002,7 @@ void QucsSettingsDialog::slotDefaultValues()
     BGColorButton->setPalette(p);
 
     checkDarkSchematic->setChecked(false);
+    checkSchematicScrollBars->setChecked(true);
 
     p = ColorComment->palette();
     p.setColor(ColorComment->foregroundRole(), Qt::gray);
@@ -1225,6 +1252,15 @@ void QucsSettingsDialog::slotOctaveDirBrowse()
     octaveEdit->setText(d);
 }
 
+void QucsSettingsDialog::slotPythonDirBrowse()
+{
+  QString d = QFileDialog::getOpenFileName(this, tr("Select the Python executable"),
+                                           pythonEdit->text(), "All files (*)");
+
+  if(!d.isEmpty())
+    pythonEdit->setText(d);
+}
+
 void QucsSettingsDialog::slotOpenVAFDirBrowse()
 {
   QString d = QFileDialog::getOpenFileName(this, tr("Select the OpenVAF executable"),
@@ -1399,7 +1435,8 @@ void QucsSettingsDialog::makePathTable()
     // Button for removing the path
     QPushButton *removeButt = new QPushButton(tr("✕"), pathsTableWidget);
     removeButt->setToolTip(tr("Remove this path"));
-    removeButt->setStyleSheet("color: red;");
+    removeButt->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Error, false, false, removeButt));
 
     connect(removeButt, &QPushButton::clicked, [this, pathstr]() {
       currentPaths.removeAll(pathstr);

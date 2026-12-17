@@ -20,6 +20,7 @@
 #include "main.h"
 #include "qucsdoc.h"
 #include "textdoc.h"
+#include "theme.h"
 
 #include <QDockWidget>
 #include <QTextBlock>
@@ -182,7 +183,9 @@ void MessageDock::slotAdmsChanged()
 
             // highlight 'fatal' lines on the log
             QTextEdit::ExtraSelection selection;
-            QColor lineColor = QColor(Qt::yellow).lighter(160);
+            QColor lineColor = qucs::theme::isDarkUi(admsOutput)
+                                   ? QColor(95, 75, 25)
+                                   : QColor(Qt::yellow).lighter(160);
             selection.format.setBackground(lineColor);
             selection.format.setProperty(QTextFormat::FullWidthSelection, true);
             selection.cursor = cursor;

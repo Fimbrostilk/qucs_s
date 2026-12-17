@@ -88,6 +88,7 @@ ProjectView::refresh()
   appendRow(m_model->invisibleRootItem(), tr("Symbols"), QString(""));
   appendRow(m_model->invisibleRootItem(), tr("SPICE"), QString(""));
   appendRow(m_model->invisibleRootItem(), tr("Others"), QString(""));
+  appendRow(m_model->invisibleRootItem(), tr("Python"), QString(""));
 
   setExpanded(m_model->index(6, 0), true);
 
@@ -144,6 +145,9 @@ ProjectView::refresh()
     } else if ((extName == "cir") || (extName=="ckt") ||
              (extName=="sp")) {
         appendChild(8,columnData);
+    }
+    else if (extName == "py" || extName == "ipynb") {
+      appendChild(10, columnData);
     }
     else {
       appendChild(9, columnData);

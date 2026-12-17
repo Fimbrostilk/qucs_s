@@ -59,13 +59,9 @@ TextDoc::TextDoc(QucsApp *App_, const QString& Name_) : QPlainTextEdit(), QucsDo
   viewport()->setFocus();
 
   setWordWrapMode(QTextOption::NoWrap);
-  misc::setWidgetBackgroundColor(viewport(),QucsSettings.BGColor);
-  // Set black text if light background
-  QPalette p = palette();
-  if(QucsSettings.BGColor.value() > 127) {
-    p.setColor(QPalette::Text, Qt::black);
-    setPalette(p);
-  }
+  lineNumberArea = nullptr;
+  syntaxHighlight = nullptr;
+  applyTheme();
   connect(this, SIGNAL(textChanged()), SLOT(slotSetChanged()));
   connect(this, SIGNAL(cursorPositionChanged()),
           SLOT(slotCursorPosChanged()));
@@ -122,6 +118,8 @@ void TextDoc::setLanguage (const QString& FileName)
     setLanguage (LANG_VERILOGA);
   else if (ext == "m" || ext == "oct")
     setLanguage (LANG_OCTAVE);
+  else if (ext == "py")
+    setLanguage (LANG_PYTHON);
   else
     setLanguage (LANG_NONE);
 }
@@ -619,7 +617,9 @@ void TextDoc::highlightCurrentLine()
     if (!isReadOnly()) {
         QTextEdit::ExtraSelection selection;
 
-        QColor lineColor = QColor(Qt::blue).lighter(195);
+        QColor lineColor = QucsSettings.darkSchematic
+                               ? QColor(45, 52, 64)
+                               : QColor(Qt::blue).lighter(195);
 
         selection.format.setBackground(lineColor);
         selection.format.setProperty(QTextFormat::FullWidthSelection, true);
@@ -690,10 +690,41 @@ void TextDoc::resizeEvent(QResizeEvent *e)
         lineNumberAreaWidth(), cr.height()));
 }
 
+void TextDoc::applyTheme()
+{
+    const bool dark = QucsSettings.darkSchematic;
+    const QColor bg = dark ? misc::schematicBackgroundColor() : QucsSettings.BGColor;
+    const QColor fg = dark ? QColor(225, 225, 225)
+                           : (bg.value() > 127 ? QColor(Qt::black) : QColor(225, 225, 225));
+
+    QPalette p = palette();
+    p.setColor(QPalette::Base, bg);
+    p.setColor(QPalette::Text, fg);
+    setPalette(p);
+
+    if (viewport()) {
+        QPalette vp = viewport()->palette();
+        vp.setColor(viewport()->backgroundRole(), bg);
+        vp.setColor(QPalette::Base, bg);
+        vp.setColor(QPalette::Text, fg);
+        viewport()->setPalette(vp);
+        viewport()->update();
+    }
+
+    if (syntaxHighlight)
+        syntaxHighlight->applyTheme();
+
+    highlightCurrentLine();
+
+    if (lineNumberArea)
+        lineNumberArea->update();
+}
+
 void TextDoc::lineNumberAreaPaintEvent(QPaintEvent *event)
 {
     QPainter painter(lineNumberArea);
-    painter.fillRect(event->rect(), Qt::lightGray);
+    const bool dark = QucsSettings.darkSchematic;
+    painter.fillRect(event->rect(), dark ? QColor(38, 38, 38) : QColor(Qt::lightGray));
 
     QTextBlock block = firstVisibleBlock();
     int blockNumber = block.blockNumber();
@@ -703,7 +734,7 @@ void TextDoc::lineNumberAreaPaintEvent(QPaintEvent *event)
     while (block.isValid() && top <= event->rect().bottom()) {
         if (block.isVisible() && bottom >= event->rect().top()) {
             QString number = QString::number(blockNumber + 1);
-            painter.setPen(Qt::black);
+            painter.setPen(dark ? QColor(150, 150, 150) : QColor(Qt::black));
             painter.drawText(0, top, lineNumberArea->width(), fontMetrics().height(),
                 Qt::AlignRight, number);
         }

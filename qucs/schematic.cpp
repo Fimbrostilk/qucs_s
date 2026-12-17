@@ -109,8 +109,11 @@ Schematic::Schematic(QucsApp *App_, const QString &Name_) :
 
     a_tmpPosX = a_tmpPosY = -100;
 
-    setVScrollBarMode(Q3ScrollView::AlwaysOn);
-    setHScrollBarMode(Q3ScrollView::AlwaysOn);
+    const auto scrollBarMode = _settings::Get().item<bool>("ShowSchematicScrollBars")
+                                   ? Q3ScrollView::AlwaysOn
+                                   : Q3ScrollView::AlwaysOff;
+    setVScrollBarMode(scrollBarMode);
+    setHScrollBarMode(scrollBarMode);
     misc::setWidgetBackgroundColor(viewport(), misc::schematicBackgroundColor());
     viewport()->setMouseTracking(true);
     viewport()->setAcceptDrops(true); // enable drag'n drop

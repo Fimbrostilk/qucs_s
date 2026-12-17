@@ -92,6 +92,8 @@ namespace misc {
   QColor schematicBackgroundColor();
   /*! grid color for the dark scheme, keeping user grid colors if adequate */
   QColor schematicGridColor(const QColor &userColor);
+  /*! map dark strokes/text inside a transparent icon pixmap for dark backgrounds */
+  QPixmap themeIconPixmap(const QPixmap &src);
   QString getWindowTitle();
   QString wildcardToRegularExpression(const QString &wc_str, const bool enableEscaping);
 

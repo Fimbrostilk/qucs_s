@@ -18,6 +18,7 @@
 
 #include "main.h"
 #include "schematic.h"
+#include "theme.h"
 #include "extsimkernels/spicecompat.h"
 
 #include <QCloseEvent>
@@ -250,7 +251,9 @@ tunerElement::tunerElement(QWidget *parent, Component *component, Property *pp, 
     down->setArrowType(Qt::DownArrow);
     buttonsLayout->addWidget(down, 1, 0);
     Up_Down_Buttons_Widget->setLayout(buttonsLayout);
-    Up_Down_Buttons_Widget->setStyleSheet("QWidget {border: 1px solid black;}");
+    Up_Down_Buttons_Widget->setStyleSheet(
+        QStringLiteral("QWidget {border: 1px solid %1;}")
+            .arg(qucs::theme::frameBorderColor(this).name()));
     gbox->addWidget(Up_Down_Buttons_Widget, 2, 2, 2, 1);
 
     maxValue = numValue*1.15;// max = initial_value + 15%

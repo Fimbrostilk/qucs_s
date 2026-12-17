@@ -5,6 +5,8 @@
 
 #include "SVGGalleryDialog.h"
 #include "main.h"
+#include "misc.h"
+#include "theme.h"
 #include "qpainter.h"
 #include <QFileDialog>
 #include <QSettings>
@@ -24,7 +26,8 @@ SvgGalleryDialog::SvgGalleryDialog(QWidget* parent) : QDialog(parent) {
   // --- Library path row -------------------------------------------
   auto* libraryLayout = new QHBoxLayout;
   m_libraryPathLabel = new QLabel(this);
-  m_libraryPathLabel->setStyleSheet("color: gray; font-style: italic;");
+  m_libraryPathLabel->setStyleSheet(
+      qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Muted, false, true, m_libraryPathLabel));
   m_libraryPathButton = new QPushButton(tr("Set Library Path..."), this);
   libraryLayout->addWidget(m_libraryPathLabel, /*stretch=*/1);
   libraryLayout->addWidget(m_libraryPathButton);
@@ -41,11 +44,7 @@ SvgGalleryDialog::SvgGalleryDialog(QWidget* parent) : QDialog(parent) {
   m_itemList->setResizeMode(QListWidget::Adjust);
   m_itemList->setMovement(QListWidget::Static);
   m_itemList->setSpacing(8);
-  // Force white background regardless the system theme. This helps to visualize better the images
-  m_itemList->setStyleSheet(
-      "QListWidget { background-color: white; }"
-      "QListWidget::item { color: black; }"
-      );
+  m_itemList->setStyleSheet(qucs::theme::compListStyleSheet(QucsSettings.darkSchematic));
   m_itemList->setAutoFillBackground(true);
 
   splitter->addWidget(m_categoryList);
@@ -172,7 +171,8 @@ QPixmap SvgGalleryDialog::renderThumbnail(const QString& svgPath, const QSize& s
   thumb.fill(Qt::transparent);
   QPainter painter(&thumb);
   renderer.render(&painter, thumb.rect());
-  return thumb;
+  painter.end();
+  return misc::themeIconPixmap(thumb);
 }
 
 QString SvgGalleryDialog::loadUserLibraryPath() const {

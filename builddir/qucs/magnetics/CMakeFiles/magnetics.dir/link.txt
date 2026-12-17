@@ -1,2 +1,0 @@
-/usr/bin/ar qc libmagnetics.a CMakeFiles/magnetics.dir/magnetics_autogen/mocs_compilation.cpp.o CMakeFiles/magnetics.dir/ja_core.cpp.o CMakeFiles/magnetics.dir/winding.cpp.o CMakeFiles/magnetics.dir/magcoredialog.cpp.o CMakeFiles/magnetics.dir/moc_magcoredialog.cpp.o
-/usr/bin/ranlib libmagnetics.a

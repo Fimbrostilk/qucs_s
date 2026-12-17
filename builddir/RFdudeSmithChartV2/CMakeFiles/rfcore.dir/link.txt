@@ -1,2 +1,0 @@
-/usr/bin/ar qc librfcore.a CMakeFiles/rfcore.dir/src/RfModel.cpp.o CMakeFiles/rfcore.dir/src/UpdateCheck.cpp.o CMakeFiles/rfcore.dir/src/FrequencyResponse.cpp.o CMakeFiles/rfcore.dir/src/Touchstone.cpp.o CMakeFiles/rfcore.dir/src/Synthesis.cpp.o
-/usr/bin/ranlib librfcore.a

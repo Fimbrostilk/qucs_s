@@ -84,6 +84,7 @@ public:
   bool loadSettings (void);
   bool saveSettings (void);
   void refreshLanguage(void);
+  void applyTheme();
 
   QMenu* createStandardContextMenu();
 

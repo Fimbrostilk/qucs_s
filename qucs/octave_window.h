@@ -27,6 +27,7 @@ public:
   void runOctaveScript(const QString&);
   void sendCommand(const QString&);
   void adjustDirectory();
+  void applyTheme();
 
 private slots:
   void slotDisplayMsg();

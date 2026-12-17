@@ -133,6 +133,31 @@ QColor misc::schematicGridColor(const QColor &userColor)
     return userColor;
 }
 
+QPixmap misc::themeIconPixmap(const QPixmap &src)
+{
+    if (!QucsSettings.darkSchematic || src.isNull())
+        return src;
+
+    QImage img = src.toImage().convertToFormat(QImage::Format_ARGB32);
+    const int height = img.height();
+    const int width = img.width();
+    for (int y = 0; y < height; ++y) {
+        QRgb *line = reinterpret_cast<QRgb*>(img.scanLine(y));
+        for (int x = 0; x < width; ++x) {
+            const QRgb px = line[x];
+            const int alpha = qAlpha(px);
+            if (alpha == 0)
+                continue;
+            QColor mapped = themeColor(QColor(qRed(px), qGreen(px), qBlue(px), alpha));
+            line[x] = mapped.rgba();
+        }
+    }
+
+    QPixmap result = QPixmap::fromImage(img);
+    result.setDevicePixelRatio(src.devicePixelRatio());
+    return result;
+}
+
 QString misc::getIconPath(const QString &file)
 {
     QString icon_path =":bitmaps/svg/"; // look for svg version first

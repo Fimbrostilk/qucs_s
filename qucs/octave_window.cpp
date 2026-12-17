@@ -17,6 +17,7 @@
 #include <QMessageBox>
 
 #include "misc.h"
+#include "theme.h"
 
 
 #if defined(_WIN32) || defined(__MINGW32__)
@@ -43,7 +44,7 @@ OctaveWindow::OctaveWindow(QDockWidget *parent_): QWidget()
   output->setUndoRedoEnabled(false);
   output->toPlainText();
   output->setLineWrapMode(QTextEdit::NoWrap);
-  misc::setWidgetBackgroundColor(output,QucsSettings.BGColor);
+  applyTheme();
   allLayout->addWidget(output);
 
   input = new QLineEdit(this);
@@ -135,11 +136,32 @@ void OctaveWindow::adjustDirectory()
 }
 
 // ------------------------------------------------------------------------
+void OctaveWindow::applyTheme()
+{
+  if (!output)
+    return;
+  const bool dark = QucsSettings.darkSchematic;
+  const QColor bg = dark ? misc::schematicBackgroundColor() : QucsSettings.BGColor;
+  const QColor fg = dark ? QColor(220, 220, 220)
+                         : (bg.value() > 127 ? QColor(Qt::black) : QColor(220, 220, 220));
+  QPalette p = output->palette();
+  p.setColor(QPalette::Base, bg);
+  p.setColor(output->backgroundRole(), bg);
+  p.setColor(QPalette::Text, fg);
+  output->setPalette(p);
+  if (output->viewport()) {
+    QPalette vp = output->viewport()->palette();
+    vp.setColor(QPalette::Base, bg);
+    vp.setColor(output->viewport()->backgroundRole(), bg);
+    vp.setColor(QPalette::Text, fg);
+    output->viewport()->setPalette(vp);
+  }
+}
+
+// ------------------------------------------------------------------------
 void OctaveWindow::sendCommand(const QString& cmd)
 {
-  //int par = output->paragraphs() - 1;
-  //int idx = output->paragraphLength(par);
-  output->setTextColor(QColor(Qt::blue));
+  output->setTextColor(qucs::theme::semanticColor(qucs::theme::SemanticColor::Info, output));
   output->append(cmd);
   QString cmdstr = cmd + "\n";
   QByteArray ba = cmdstr.toLatin1();
@@ -204,7 +226,7 @@ void OctaveWindow::slotDisplayMsg()
   //int idx = output->paragraphLength(par);
   //output->insertAt(QString(octProcess.readAllStandardOutput()), par, idx);
   //output->scrollToBottom();
-  output->setTextColor(QColor(Qt::black));
+  output->setTextColor(QucsSettings.darkSchematic ? QColor(220, 220, 220) : QColor(Qt::black));
   output->append(octProcess.readAllStandardOutput());
 }
 
@@ -219,7 +241,7 @@ void OctaveWindow::slotDisplayErr()
   //int idx = output->paragraphLength(par);
   //output->insertAt(QString(octProcess.readAllStandardError()), par, idx);
   //output->scrollToBottom();
-    output->setTextColor(QColor(Qt::red));
+    output->setTextColor(qucs::theme::semanticColor(qucs::theme::SemanticColor::Error, output));
     output->append(octProcess.readAllStandardError());
 }
 

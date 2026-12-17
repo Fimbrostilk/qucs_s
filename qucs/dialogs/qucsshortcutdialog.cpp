@@ -26,6 +26,7 @@
 
 #include "qucsshortcutdialog.h"
 #include "qucsshortcutmanager.h"
+#include "theme.h"
 
 #include <QDebug>
 #include <QFileDialog>
@@ -254,7 +255,8 @@ void QucsShortcutDialog::slotRemoveShortcut() {
 
   actionList->item(row, 1)->setText("");
   messageLabel->setText(tr("✓ Shortcut removed"));
-  messageLabel->setStyleSheet("QLabel { color: green; }");
+  messageLabel->setStyleSheet(
+      qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Success, false, false, messageLabel));
 }
 
 // ----------------------------------------------------------------------------
@@ -510,7 +512,8 @@ void QucsShortcutDialog::slotCellDoubleClicked(int row, int column) {
 
   messageLabel->setText(
       tr("ℹ️ Press your desired key combination (or ESC to cancel)"));
-  messageLabel->setStyleSheet("QLabel { color: blue; font-weight: bold; }");
+  messageLabel->setStyleSheet(
+      qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Info, true, false, messageLabel));
 
   // Set focus to the dialog so it catches key events
   setFocus();
@@ -541,7 +544,8 @@ void QucsShortcutDialog::keyPressEvent(QKeyEvent *event) {
     item->setText(originalText);
     m_capturingKey = false;
     messageLabel->setText(tr("❌ Cancelled"));
-    messageLabel->setStyleSheet("QLabel { color: gray; }");
+    messageLabel->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Muted, false, false, messageLabel));
     QTimer::singleShot(2000, this, [this]() {
       messageLabel->clear();
       messageLabel->setStyleSheet("");
@@ -578,7 +582,8 @@ void QucsShortcutDialog::keyPressEvent(QKeyEvent *event) {
     item->setText(originalText);
     m_capturingKey = false;
     messageLabel->setText(tr("❌ Invalid shortcut"));
-    messageLabel->setStyleSheet("QLabel { color: red; }");
+    messageLabel->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Error, false, false, messageLabel));
     return;
   }
 
@@ -603,7 +608,8 @@ void QucsShortcutDialog::keyPressEvent(QKeyEvent *event) {
       item->setText(originalText);
       m_capturingKey = false;
       messageLabel->setText(tr("❌ Cancelled"));
-      messageLabel->setStyleSheet("QLabel { color: red; }");
+      messageLabel->setStyleSheet(
+          qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Error, false, false, messageLabel));
       return;
     }
   }
@@ -624,7 +630,8 @@ void QucsShortcutDialog::keyPressEvent(QKeyEvent *event) {
     }
 
     messageLabel->setText(tr("✓ Shortcut set to: %1").arg(newKey.toString()));
-    messageLabel->setStyleSheet("QLabel { color: green; font-weight: bold; }");
+    messageLabel->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Success, true, false, messageLabel));
 
   } else {
     QMessageBox::warning(this, tr("Error"), tr("Failed to set shortcut!"));
@@ -632,7 +639,8 @@ void QucsShortcutDialog::keyPressEvent(QKeyEvent *event) {
     QString originalText = item->data(Qt::UserRole + 1).toString();
     item->setText(originalText);
     messageLabel->setText(tr("❌ Failed to set shortcut"));
-    messageLabel->setStyleSheet("QLabel { color: red; }");
+    messageLabel->setStyleSheet(
+        qucs::theme::statusLabelStyleSheet(qucs::theme::SemanticColor::Error, false, false, messageLabel));
   }
 
   m_capturingKey = false;

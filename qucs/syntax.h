@@ -28,6 +28,7 @@ enum language_type {
   LANG_VERILOG,
   LANG_VERILOGA,
   LANG_OCTAVE,
+  LANG_PYTHON,
 };
 
 enum textstate_type {
@@ -41,6 +42,7 @@ public:
  virtual ~SyntaxHighlighter();
 
  void setLanguage(int);
+ void applyTheme();
  void highlightBlock(const QString&);
 
 private:

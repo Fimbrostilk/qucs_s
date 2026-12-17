@@ -124,6 +124,21 @@ void SymbolWidget::mouseMoveEvent(QMouseEvent* event)
 void SymbolWidget::paintEvent(QPaintEvent*)
 {
   QPainter Painter(this);
+  const bool dark = misc::isSchematicDark(&Painter);
+  Painter.fillRect(rect(), dark ? misc::schematicBackgroundColor() : Qt::white);
+
+  auto themedPen = [&](QPen pen) {
+    if (dark)
+      pen.setColor(misc::themeColor(pen.color()));
+    return pen;
+  };
+  auto themedBrush = [&](QBrush brush) {
+    if (dark && brush.style() != Qt::NoBrush)
+      brush.setColor(misc::themeBrushColor(&Painter, brush.color()));
+    return brush;
+  };
+
+  Painter.setPen(QPen(misc::themeColor(&Painter, Qt::black), 1));
   Painter.drawText(2, 2, 1, 1, Qt::AlignLeft | Qt::TextDontClip, PaintText);
 
   QFontMetrics metrics(QucsSettings.font, 0);
@@ -136,7 +151,7 @@ void SymbolWidget::paintEvent(QPaintEvent*)
   // paint all lines
   for(int i=0; i<Lines.size(); i++) {
     qucs::Line *pl = Lines.at(i);
-    Painter.setPen(pl->style);
+    Painter.setPen(themedPen(pl->style));
     Painter.drawLine(cx+pl->x1, cy+pl->y1, cx+pl->x2, cy+pl->y2);
   }
 
@@ -145,8 +160,8 @@ void SymbolWidget::paintEvent(QPaintEvent*)
     qucs::Polyline *pl = Polylines.at(i);
     Painter.save();
     Painter.translate(cx, cy);
-    Painter.setPen(pl->pen);
-    Painter.setBrush(pl->brush);
+    Painter.setPen(themedPen(pl->pen));
+    Painter.setBrush(themedBrush(pl->brush));
     pl->draw(&Painter);
     Painter.restore();
   }
@@ -154,27 +169,27 @@ void SymbolWidget::paintEvent(QPaintEvent*)
   // paint all arcs
   for(int i=0; i<Arcs.size(); i++) {
     qucs::Arc *pc = Arcs.at(i);
-    Painter.setPen(pc->style);
+    Painter.setPen(themedPen(pc->style));
     Painter.drawArc(cx+pc->x, cy+pc->y, pc->w, pc->h, pc->angle, pc->arclen);
   }
 
   // paint all rectangles
   for(int i=0; i<Rects.size(); i++) {
     qucs::Rect *pa = Rects.at(i);
-    Painter.setPen(pa->Pen);
-    Painter.setBrush(pa->Brush);
+    Painter.setPen(themedPen(pa->Pen));
+    Painter.setBrush(themedBrush(pa->Brush));
     Painter.drawRect(cx+pa->x, cy+pa->y, pa->w, pa->h);
   }
 
   // paint all ellipses
   for(int i=0; i<Ellipses.size(); i++) {
     qucs::Ellips *pa = Ellipses.at(i);
-    Painter.setPen(pa->Pen);
-    Painter.setBrush(pa->Brush);
+    Painter.setPen(themedPen(pa->Pen));
+    Painter.setBrush(themedBrush(pa->Brush));
     Painter.drawEllipse(cx+pa->x, cy+pa->y, pa->w, pa->h);
   }
 
-  Painter.setPen(QPen(Qt::black,1));
+  Painter.setPen(QPen(misc::themeColor(&Painter, Qt::black), 1));
   QFont Font = Painter.font();   // save current font
   Font.setWeight(QFont::Light);
   // write all text
@@ -182,7 +197,7 @@ void SymbolWidget::paintEvent(QPaintEvent*)
     Text *pt = Texts.at(i);
     Font.setPointSizeF(pt->Size);
     Painter.setFont(Font);
-    Painter.setPen(pt->Color);
+    Painter.setPen(misc::themeColor(&Painter, pt->Color));
     Painter.drawText(cx+pt->x, cy+pt->y, 1, 1, Qt::TextDontClip, pt->s);
   }
 }

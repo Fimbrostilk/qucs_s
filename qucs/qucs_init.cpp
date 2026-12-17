@@ -23,7 +23,11 @@
 #include "main.h"
 #include "messagedock.h"
 #include "misc.h"
+#include "schematic.h"
+#include "settings.h"
+#include "theme.h"
 #include "octave_window.h"
+#include "python_window.h"
 #include "qucs.h"
 
 #include <QAction>
@@ -710,6 +714,13 @@ void QucsApp::initActions() {
       tr("Smith Chart Tool\n\nStarts Starts interactive Smith Chart"));
   connect(callSmithChartTool, SIGNAL(triggered()), SLOT(slotCallSmithChartTool()));
 
+  callJupyter = new QAction(tr("Open Simulation in &Jupyter"), this);
+  callJupyter->setStatusTip(
+      tr("Creates/opens a Jupyter Notebook pre-loaded with the active simulation dataset"));
+  callJupyter->setWhatsThis(
+      tr("Jupyter Notebook\n\nOpens a Jupyter Notebook pre-loaded with QucsDataset for the active schematic"));
+  connect(callJupyter, SIGNAL(triggered()), SLOT(slotCallJupyter()));
+
   simulate =
       new QAction(QIcon((":/bitmaps/svg/gear.svg")), tr("Simulate"), this);
   simulate->setShortcut(Qt::Key_F2);
@@ -859,6 +870,25 @@ void QucsApp::initActions() {
       tr("Octave Window\n\nShows/hides the Octave dock window"));
   connect(viewOctaveDock, SIGNAL(toggled(bool)),
           SLOT(slotViewOctaveDock(bool)));
+
+  viewPythonDock = new QAction(tr("&Python Window"), this);
+  viewPythonDock->setCheckable(true);
+  viewPythonDock->setStatusTip(tr("Shows/hides the Python dock window"));
+  viewPythonDock->setWhatsThis(
+      tr("Python Window\n\nShows/hides the interactive Python dock window"));
+  connect(viewPythonDock, SIGNAL(toggled(bool)),
+          SLOT(slotViewPythonDock(bool)));
+
+  viewSchematicScrollBars = new QAction(tr("Schematic &Scrollbars"), this);
+  viewSchematicScrollBars->setCheckable(true);
+  viewSchematicScrollBars->setChecked(
+      _settings::Get().item<bool>("ShowSchematicScrollBars"));
+  viewSchematicScrollBars->setStatusTip(
+      tr("Shows/hides horizontal and vertical scrollbars in schematics"));
+  viewSchematicScrollBars->setWhatsThis(
+      tr("Schematic Scrollbars\n\nShows/hides horizontal and vertical scrollbars in schematics"));
+  connect(viewSchematicScrollBars, SIGNAL(toggled(bool)),
+          SLOT(slotViewSchematicScrollBars(bool)));
 
   helpIndex = new QAction(tr("Help Index..."), this);
   helpIndex->setShortcut(Qt::Key_F1);
@@ -1021,6 +1051,7 @@ void QucsApp::initMenuBar() {
   toolMenu->addAction(callSPAR_Viewer);
   toolMenu->addAction(callRxcalc);
   toolMenu->addAction(callSmithChartTool);
+  toolMenu->addAction(callJupyter);
   toolMenu->addSeparator();
 
   cmMenu = new QMenu(tr("Compact modelling"));
@@ -1053,10 +1084,12 @@ void QucsApp::initMenuBar() {
   viewMenu->addSeparator();
   viewMenu->addAction(showGrid);
   viewMenu->addAction(showNetNames);
+  viewMenu->addAction(viewSchematicScrollBars);
   viewMenu->addSeparator();
   // viewMenu->setCheckable(true);
   viewMenu->addAction(viewBrowseDock);
   viewMenu->addAction(viewOctaveDock);
+  viewMenu->addAction(viewPythonDock);
   viewMenu->addAction(messageDock->msgDock->toggleViewAction());
 
   helpMenu = new QMenu(tr("&Help")); // menuBar entry helpMenu
@@ -1207,6 +1240,8 @@ void QucsApp::initStatusBar() {
   // statusBar()->addPermanentWidget(SimulatorLabel, 0);
 
   WarningLabel = new QLabel(tr("no warnings"), statusBar());
+  misc::setWidgetForegroundColor(WarningLabel,
+                                 qucs::theme::statusNormalColor(statusBar()));
   statusBar()->addWidget(WarningLabel, 0);
 
   PositionLabel = new QLabel("0 : 0", statusBar());
@@ -1231,9 +1266,11 @@ void QucsApp::slotShowWarnings() {
 
   ResultState++;
   if (ResultState & 1)
-    misc::setWidgetForegroundColor(WarningLabel, Qt::red);
+    misc::setWidgetForegroundColor(WarningLabel,
+                                   qucs::theme::statusWarningColor(statusBar()));
   else
-    misc::setWidgetForegroundColor(WarningLabel, Qt::black);
+    misc::setWidgetForegroundColor(WarningLabel,
+                                   qucs::theme::statusNormalColor(statusBar()));
 
   if (ResultState < 9)
     QTimer::singleShot(500, this, SLOT(slotShowWarnings()));
@@ -1246,7 +1283,8 @@ void QucsApp::slotResetWarnings() {
   QFont f = WarningLabel->font(); // reset warning label
   f.setWeight(QFont::Normal);
   WarningLabel->setFont(f);
-  misc::setWidgetForegroundColor(WarningLabel, Qt::black);
+  misc::setWidgetForegroundColor(WarningLabel,
+                                 qucs::theme::statusNormalColor(statusBar()));
   WarningLabel->setText(tr("no warnings"));
 }
 
@@ -1287,10 +1325,59 @@ void QucsApp::slotViewOctaveDock(bool toggle) {
 }
 
 // ----------------------------------------------------------
+// turn Python Dock Window on or off
+void QucsApp::slotViewPythonDock(bool toggle) {
+  pyDock->setVisible(toggle);
+  if (toggle) {
+    if (python->startPython()) {
+      const QString datPath = resolveCurrentDatasetPath();
+      if (!datPath.isEmpty() && QFileInfo::exists(datPath))
+        python->loadDataset(datPath, false);
+    }
+  }
+}
+
+// ----------------------------------------------------------
+void QucsApp::applySchematicScrollBars(bool show) {
+  _settings::Get().setItem<bool>("ShowSchematicScrollBars", show);
+
+  if (viewSchematicScrollBars && viewSchematicScrollBars->isChecked() != show) {
+    viewSchematicScrollBars->blockSignals(true);
+    viewSchematicScrollBars->setChecked(show);
+    viewSchematicScrollBars->blockSignals(false);
+  }
+
+  if (!DocumentTab)
+    return;
+
+  const auto mode = show ? Q3ScrollView::AlwaysOn : Q3ScrollView::AlwaysOff;
+  for (int i = 0; i < DocumentTab->count(); ++i) {
+    QWidget *w = DocumentTab->widget(i);
+    if (!isTextDocument(w)) {
+      auto *sch = static_cast<Schematic *>(w);
+      sch->setVScrollBarMode(mode);
+      sch->setHScrollBarMode(mode);
+    }
+  }
+}
+
+// ----------------------------------------------------------
+void QucsApp::slotViewSchematicScrollBars(bool toggle) {
+  applySchematicScrollBars(toggle);
+}
+
+// ----------------------------------------------------------
 void QucsApp::slotToggleOctave(bool on) {
   viewOctaveDock->blockSignals(true);
   viewOctaveDock->setChecked(on);
   viewOctaveDock->blockSignals(false);
+}
+
+// ----------------------------------------------------------
+void QucsApp::slotTogglePython(bool on) {
+  viewPythonDock->blockSignals(true);
+  viewPythonDock->setChecked(on);
+  viewPythonDock->blockSignals(false);
 }
 
 // ----------------------------------------------------------------------------
@@ -1609,6 +1696,9 @@ void QucsApp::setDefaultShortcut() {
   mgr.registerCommand("Tools.SmithChart", "Tools", "SmithChartTool", callSmithChartTool,
                       QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_3));
 
+  mgr.registerCommand("Tools.Jupyter", "Tools", "Open Simulation in Jupyter", callJupyter,
+                      QKeySequence());
+
   //
   // SIMULATION
   //
@@ -1659,10 +1749,16 @@ void QucsApp::setDefaultShortcut() {
   mgr.registerCommand("View.NetNames", "View", "Show Net Names", showNetNames,
                       QKeySequence(Qt::ALT | Qt::Key_N));
 
+  mgr.registerCommand("View.ScrollBars", "View", "Schematic Scrollbars",
+                      viewSchematicScrollBars, QKeySequence());
+
   mgr.registerCommand("View.Dock", "View", "Dock Window", viewBrowseDock,
                       QKeySequence());
 
   mgr.registerCommand("View.Octave", "View", "Octave Window", viewOctaveDock,
+                      QKeySequence());
+
+  mgr.registerCommand("View.Python", "View", "Python Window", viewPythonDock,
                       QKeySequence());
 
   //
